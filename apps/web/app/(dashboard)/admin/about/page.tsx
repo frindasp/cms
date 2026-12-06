@@ -8,6 +8,7 @@ import {
   ArrowUpDown,
   Pencil,
   Trash2,
+  Copy,
   Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -270,6 +271,21 @@ export default function AdminAboutPage() {
                         onClick={() => openEdit(item)}
                       >
                         <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        disabled={saveMutation.isPending}
+                        onClick={() =>
+                          saveMutation.mutate({
+                            email: item.email,
+                            location: item.location,
+                            content: item.content,
+                            isActive: false,
+                          })
+                        }
+                      >
+                        <Copy className="h-4 w-4" />
                       </Button>
                       <Button
                         size="icon"
