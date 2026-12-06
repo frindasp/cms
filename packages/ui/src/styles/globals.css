@@ -130,3 +130,179 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+/* Liquid Glass Light */
+.liquid-glass-light {
+  --background: 210 40% 98%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 201 90% 42%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 94%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 94%;
+  --muted-foreground: 215.4 16.3% 40%;
+  --accent: 210 40% 92%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 222 47% 11% / 0.12;
+  --input: 222 47% 11% / 0.14;
+  --ring: 201 90% 42%;
+}
+
+html.liquid-glass-light body {
+  background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.25), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.18), transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.18), transparent 45%),
+    #f1f5f9;
+  background-attachment: fixed;
+}
+
+html.liquid-glass-light .bg-card,
+html.liquid-glass-light .bg-popover,
+html.liquid-glass-light .bg-sidebar,
+html.liquid-glass-light header,
+html.liquid-glass-light aside,
+html.liquid-glass-light [role="dialog"] {
+  background-color: rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Liquid Glass Dark */
+.liquid-glass-dark {
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 14%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 47% 14%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 199 89% 65%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 217 33% 22%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 33% 20%;
+  --muted-foreground: 215 20% 75%;
+  --accent: 217 33% 24%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 210 40% 98% / 0.16;
+  --input: 210 40% 98% / 0.18;
+  --ring: 199 89% 65%;
+}
+
+html.liquid-glass-dark body {
+  background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22), transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.2), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.18), transparent 45%),
+    #090d16;
+  background-attachment: fixed;
+}
+
+html.liquid-glass-dark .bg-card,
+html.liquid-glass-dark .bg-popover,
+html.liquid-glass-dark .bg-sidebar,
+html.liquid-glass-dark header,
+html.liquid-glass-dark aside,
+html.liquid-glass-dark [role="dialog"] {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Liquid Glass System */
+@media (prefers-color-scheme: light) {
+  .liquid-glass-system {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 201 90% 42%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 215.4 16.3% 40%;
+    --accent: 210 40% 92%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 47% 11% / 0.12;
+    --input: 222 47% 11% / 0.14;
+    --ring: 201 90% 42%;
+  }
+  html.liquid-glass-system body {
+    background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.25), transparent 42%),
+      radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.18), transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.18), transparent 45%),
+      #f1f5f9;
+    background-attachment: fixed;
+  }
+  html.liquid-glass-system .bg-card,
+  html.liquid-glass-system .bg-popover,
+  html.liquid-glass-system .bg-sidebar,
+  html.liquid-glass-system header,
+  html.liquid-glass-system aside,
+  html.liquid-glass-system [role="dialog"] {
+    background-color: rgba(255, 255, 255, 0.58) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .liquid-glass-system {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 14%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 65%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 22%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 20%;
+    --muted-foreground: 215 20% 75%;
+    --accent: 217 33% 24%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 210 40% 98% / 0.16;
+    --input: 210 40% 98% / 0.18;
+    --ring: 199 89% 65%;
+  }
+  html.liquid-glass-system body {
+    background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.2), transparent 40%),
+      radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.18), transparent 45%),
+      #090d16;
+    background-attachment: fixed;
+  }
+  html.liquid-glass-system .bg-card,
+  html.liquid-glass-system .bg-popover,
+  html.liquid-glass-system .bg-sidebar,
+  html.liquid-glass-system header,
+  html.liquid-glass-system aside,
+  html.liquid-glass-system [role="dialog"] {
+    background-color: rgba(15, 23, 42, 0.45) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+}

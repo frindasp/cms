@@ -18,6 +18,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
+          themes={[
+            "light",
+            "dark",
+            "system",
+            "liquid-glass-light",
+            "liquid-glass-dark",
+            "liquid-glass-system",
+          ]}
         >
           <TooltipProvider>{children}</TooltipProvider>
         </ThemeProvider>
