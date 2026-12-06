@@ -36,3 +36,6 @@ npm-debug.log*
 *.pem
 
 *.log
+
+
+next-env.d.ts
