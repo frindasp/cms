@@ -26,6 +26,7 @@
     "@tiptap/starter-kit": "^3.33.0",
     "@workspace/database": "*",
     "@workspace/ui": "*",
+    "algoliasearch": "^5.65.1",
     "bcryptjs": "^3.0.3",
     "cassandra-driver": "^4.10.0",
     "clsx": "^2.1.1",

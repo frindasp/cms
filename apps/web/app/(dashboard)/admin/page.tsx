@@ -3,6 +3,7 @@ import { prisma } from "@workspace/database";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { DASHBOARD_STATS } from "@/lib/constants";
+import { AlgoliaSyncButton } from "@/components/algolia-sync-button";
 import { Resend } from "resend";
 
 export default async function AdminPage() {
@@ -28,13 +29,16 @@ export default async function AdminPage() {
 
   return (
     <div className="space-y-8 p-1">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-          Dashboard Overview
-        </h1>
-        <p className="text-muted-foreground">
-          Welcome to your CMS administration panel. Manage your content and users efficiently.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+            Dashboard Overview
+          </h1>
+          <p className="text-muted-foreground">
+            Welcome to your CMS administration panel. Manage your content and users efficiently.
+          </p>
+        </div>
+        <AlgoliaSyncButton />
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
