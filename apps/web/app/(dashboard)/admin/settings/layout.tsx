@@ -28,8 +28,8 @@ export default function AdminSettingsLayout({
   const pathname = usePathname();
 
   return (
-    <div className="flex flex-col md:flex-row gap-6 h-full">
-      <Card className="w-full md:w-64 shrink-0 h-fit">
+    <div className="flex flex-col md:flex-row gap-6 h-[calc(100vh-8rem)]">
+      <Card className="w-full md:w-64 shrink-0 h-auto md:h-full">
         <CardContent className="p-2 flex flex-row md:flex-col gap-1 overflow-x-auto">
           {SETTINGS_TABS.map((tab) => {
             const Icon = tab.icon;
@@ -53,7 +53,7 @@ export default function AdminSettingsLayout({
           })}
         </CardContent>
       </Card>
-      <div className="flex-1 min-w-0">{children}</div>
+      <div className="flex-1 min-w-0 h-full overflow-y-auto">{children}</div>
     </div>
   );
 }
