@@ -212,10 +212,11 @@ export default function AdminAboutPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead>Actions</TableHead>
+              <TableHead>Status</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>Location</TableHead>
               <TableHead>Content</TableHead>
-              <TableHead>Status</TableHead>
               <TableHead>
                 <Button
                   type="button"
@@ -240,7 +241,6 @@ export default function AdminAboutPage() {
                   <ArrowUpDown className="h-3.5 w-3.5" />
                 </Button>
               </TableHead>
-              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -262,6 +262,42 @@ export default function AdminAboutPage() {
             ) : (
               items.map((item) => (
                 <TableRow key={item.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-1">
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => openEdit(item)}
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        className="text-destructive"
+                        onClick={() => deleteMutation.mutate(item.id)}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <Switch
+                        checked={Boolean(item.isActive)}
+                        disabled={toggleActiveMutation.isPending}
+                        onCheckedChange={(checked) =>
+                          toggleActiveMutation.mutate({
+                            id: item.id,
+                            isActive: checked,
+                          })
+                        }
+                      />
+                      <Badge variant={item.isActive ? "default" : "secondary"}>
+                        {item.isActive ? "Active" : "Inactive"}
+                      </Badge>
+                    </div>
+                  </TableCell>
                   <TableCell className="font-medium">{item.email}</TableCell>
                   <TableCell>{item.location}</TableCell>
                   <TableCell className="max-w-[240px]">
@@ -280,46 +316,11 @@ export default function AdminAboutPage() {
                       </Tooltip>
                     </TooltipProvider>
                   </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2">
-                      <Switch
-                        checked={item.isActive}
-                        onCheckedChange={(checked) =>
-                          toggleActiveMutation.mutate({
-                            id: item.id,
-                            isActive: checked,
-                          })
-                        }
-                      />
-                      <Badge variant={item.isActive ? "default" : "secondary"}>
-                        {item.isActive ? "Active" : "Inactive"}
-                      </Badge>
-                    </div>
-                  </TableCell>
                   <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
                     {new Date(item.createdAt).toLocaleString()}
                   </TableCell>
                   <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
                     {new Date(item.updatedAt).toLocaleString()}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-1">
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        onClick={() => openEdit(item)}
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        className="text-destructive"
-                        onClick={() => deleteMutation.mutate(item.id)}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
                   </TableCell>
                 </TableRow>
               ))
