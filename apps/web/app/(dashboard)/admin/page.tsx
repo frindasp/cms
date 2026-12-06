@@ -9,22 +9,53 @@ import { Resend } from "resend";
 export default async function AdminPage() {
   const resend = new Resend(process.env.RESEND_API_KEY || "re_dummy");
   
-  const [conversationsCount, emailsCount, usersCount, tokensCount, webhooksRes] = await Promise.all([
+  const [
+    conversationsCount,
+    emailsCount,
+    adminUsersCount,
+    regularUsersCount,
+    tokensCount,
+    activityCount,
+    aboutCount,
+    experiencesCount,
+    skillsCount,
+    portfoliosCount,
+    backupCount,
+    webhooksRes,
+  ] = await Promise.all([
     prisma.conversation.count(),
     prisma.webhookEmail.count(),
-    prisma.user.count(),
+    prisma.user.count({ where: { role: { name: "ADMIN" } } }),
+    prisma.user.count({ where: { role: { name: "USER" } } }),
     prisma.verificationToken.count(),
+    prisma.historyActivityUser.count(),
+    prisma.about.count(),
+    prisma.experience.count(),
+    prisma.skill.count(),
+    prisma.portfolio.count(),
+    prisma.backupConfig.count(),
     process.env.RESEND_API_KEY ? resend.webhooks.list() : Promise.resolve({ data: [] }),
   ]);
 
+  const countsMap: Record<string, number> = {
+    contacts: conversationsCount,
+    received: emailsCount,
+    emails: emailsCount,
+    admin_users: adminUsersCount,
+    regular_users: regularUsersCount,
+    webhooks: (webhooksRes.data as { data?: unknown[] } | null)?.data?.length || 0,
+    tokens: tokensCount,
+    activity: activityCount,
+    about: aboutCount,
+    experiences: experiencesCount,
+    skills: skillsCount,
+    portfolios: portfoliosCount,
+    backup: backupCount,
+  };
+
   const stats = DASHBOARD_STATS.map((stat) => ({
     ...stat,
-    value: 
-      stat.id === "contacts" ? conversationsCount :
-      stat.id === "emails" ? emailsCount :
-      stat.id === "webhooks" ? ((webhooksRes.data as any)?.data?.length || 0) :
-      stat.id === "tokens" ? tokensCount :
-      usersCount,
+    value: countsMap[stat.id] ?? 0,
   }));
 
   return (
