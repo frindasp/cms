@@ -75,7 +75,7 @@ export default function AdminSettingsPage() {
   };
 
   return (
-    <div className="flex flex-col h-full min-h-[calc(100vh-8rem)] space-y-4">
+    <div className="flex flex-col h-full space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
           Settings

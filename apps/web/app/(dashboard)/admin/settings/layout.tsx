@@ -53,7 +53,7 @@ export default function AdminSettingsLayout({
           })}
         </CardContent>
       </Card>
-      <div className="flex-1 min-w-0 h-full overflow-y-auto">{children}</div>
+      <div className="flex-1 min-w-0 h-full">{children}</div>
     </div>
   );
 }
