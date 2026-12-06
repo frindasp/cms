@@ -2,6 +2,12 @@
 
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@workspace/ui/components/tooltip";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Database, 
@@ -527,7 +533,18 @@ export default function BackupDetailPage() {
                 </div>
               </div>
             ) : (
-              <div className="text-lg font-bold truncate tracking-tight">{config.host}:{config.port}</div>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="text-lg font-bold truncate tracking-tight">
+                      {config.host}:{config.port}
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{config.host}:{config.port}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             )}
           </CardContent>
         </Card>
