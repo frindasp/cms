@@ -49,27 +49,25 @@ export default function BackupEditPage() {
   if (!config) return <div className="p-8">Configuration not found</div>;
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col h-full min-h-[calc(100vh-8rem)] space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Edit Backup Configuration</h2>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-full lg:col-span-5">
-          <CardHeader>
-            <CardTitle>{config.name}</CardTitle>
-            <CardDescription>
-              Update the connection details for your database.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <BackupForm 
-              initialData={config} 
-              onSubmit={onSubmit} 
-              isLoading={isSubmitting} 
-            />
-          </CardContent>
-        </Card>
-      </div>
+      <Card className="w-full flex-1 flex flex-col">
+        <CardHeader>
+          <CardTitle>{config.name}</CardTitle>
+          <CardDescription>
+            Update the connection details for your database.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex-1">
+          <BackupForm 
+            initialData={config} 
+            onSubmit={onSubmit} 
+            isLoading={isSubmitting} 
+          />
+        </CardContent>
+      </Card>
     </div>
   );
 }
