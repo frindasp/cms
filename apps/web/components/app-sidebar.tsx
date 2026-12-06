@@ -43,9 +43,10 @@ import {
 } from "@workspace/ui/components/collapsible";
 import {
   DropdownMenu,
-
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
 
@@ -241,7 +242,38 @@ export function AppSidebar() {
               <ChevronRight className="ml-auto h-4 w-4 group-data-[collapsible=icon]:hidden" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56" align="end" forceMount>
+          <DropdownMenuContent className="w-64" align="end" forceMount>
+            <DropdownMenuLabel className="p-0 font-normal">
+              <div className="flex items-center gap-3 px-2 py-2 text-left text-sm">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium overflow-hidden">
+                  {session?.user?.image ? (
+                    <img
+                      src={session.user.image}
+                      alt={session.user.name || "Avatar"}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    session?.user?.name?.[0] || "U"
+                  )}
+                </div>
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <div className="flex items-center gap-2">
+                    <span className="truncate font-semibold">
+                      {session?.user?.name || "User"}
+                    </span>
+                    {(session?.user as { role?: string } | undefined)?.role && (
+                      <span className="inline-flex items-center rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-primary">
+                        {(session?.user as { role?: string }).role}
+                      </span>
+                    )}
+                  </div>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {session?.user?.email}
+                  </span>
+                </div>
+              </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
             <DropdownMenuItem
               className="text-destructive focus:bg-destructive/10 focus:text-destructive"
               onSelect={() =>
