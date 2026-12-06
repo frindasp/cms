@@ -204,7 +204,7 @@ export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps
             });
           }
         })} 
-        className="space-y-6"
+        className="flex flex-col h-full min-h-0 space-y-4"
       >
         {error && (
           <Alert variant="destructive">
@@ -225,7 +225,7 @@ export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps
         )}
 
         {!initialData && (
-          <div className="space-y-2">
+          <div className="space-y-2 shrink-0">
             <FormLabel>Fill from Template</FormLabel>
             <div className="flex flex-wrap gap-2">
               {backupPresets.map((preset) => (
@@ -248,6 +248,7 @@ export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps
           </div>
         )}
 
+        <div className="flex-1 min-h-0 overflow-y-auto pr-1">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
           <Card className="md:col-span-2">
@@ -390,8 +391,9 @@ export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps
             )}
           />
         </div>
+        </div>
 
-        <div className="flex gap-4">
+        <div className="flex gap-4 pt-4 border-t shrink-0">
           <Button 
             type="button" 
             variant="outline" 

@@ -34,23 +34,21 @@ export default function BackupCreatePage() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
+    <div className="flex flex-col h-[calc(100vh-8rem)] space-y-4 overflow-hidden">
+      <div className="flex items-center justify-between shrink-0">
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Create Backup Configuration</h2>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-full lg:col-span-5">
-          <CardHeader>
-            <CardTitle>Configuration Details</CardTitle>
-            <CardDescription>
-              Enter the connection details for your database.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <BackupForm onSubmit={onSubmit} isLoading={isLoading} />
-          </CardContent>
-        </Card>
-      </div>
+      <Card className="w-full flex-1 min-h-0 flex flex-col">
+        <CardHeader className="shrink-0">
+          <CardTitle>Configuration Details</CardTitle>
+          <CardDescription>
+            Enter the connection details for your database.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex-1 min-h-0 flex flex-col">
+          <BackupForm onSubmit={onSubmit} isLoading={isLoading} />
+        </CardContent>
+      </Card>
     </div>
   );
 }
