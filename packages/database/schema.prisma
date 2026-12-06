@@ -160,6 +160,7 @@ model About {
   content   String   @db.LongText
   email     String
   location  String   @default("Jakarta, Indonesia")
+  isActive  Boolean  @default(true)
   updatedAt DateTime @updatedAt
   createdAt DateTime @default(now())
 }
