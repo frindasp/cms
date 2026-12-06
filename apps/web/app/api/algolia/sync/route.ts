@@ -79,7 +79,7 @@ export async function POST() {
       { id: "about", title: "About", description: "Tentang saya dan pengalaman kerja", url: "/about", isProtected: false },
       { id: "experience", title: "Experience", description: "Daftar pengalaman kerja", url: "/experience", isProtected: false },
       { id: "portfolio", title: "Portfolio", description: "Daftar proyek dan karya", url: "/portfolio", isProtected: false },
-      { id: "contact", title: "Contact", description: "Hubungi saya", url: "/contact", isProtected: false },
+
       { id: "login", title: "Login", description: "Masuk ke akun Anda", url: "/login", isProtected: false },
       { id: "dashboard", title: "Dashboard", description: "Dashboard pengguna", url: "/dashboard", isProtected: true },
       { id: "dashboard-settings-password", title: "Password Settings", description: "Ubah atau buat password akun", url: "/dashboard/settings/password", isProtected: true },
