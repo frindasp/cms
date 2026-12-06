@@ -6,7 +6,7 @@ import { Card } from "@workspace/ui/components/card";
 /** Wraps non-chat dashboard pages in a single internally scrollable Card. */
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  if (pathname === "/admin/chat") {
+  if (pathname === "/admin/chat" || pathname?.startsWith("/admin/settings")) {
     return (
       <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
         {children}

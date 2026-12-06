@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Monitor, Sparkles, Palette } from "lucide-react";
+import { Sun, Moon, Monitor, Sparkles, Palette, Blocks } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -56,6 +56,30 @@ const LIQUID_GLASS_THEMES = [
     value: "liquid-glass-system",
     label: "Glass System",
     description: "Kaca transparan otomatis",
+    icon: Monitor,
+    iconColor: "text-emerald-400",
+  },
+];
+
+const NEO_BRUTALISM_THEMES = [
+  {
+    value: "neo-brutalism-light",
+    label: "Brutalism Light",
+    description: "Garis tegas & kontras tinggi",
+    icon: Sun,
+    iconColor: "text-amber-500",
+  },
+  {
+    value: "neo-brutalism-dark",
+    label: "Brutalism Dark",
+    description: "Mode gelap tegas & tajam",
+    icon: Moon,
+    iconColor: "text-indigo-400",
+  },
+  {
+    value: "neo-brutalism-system",
+    label: "Brutalism System",
+    description: "Brutalisme mengikuti sistem",
     icon: Monitor,
     iconColor: "text-emerald-400",
   },
@@ -137,6 +161,39 @@ export default function AdminThemeSettingsPage() {
                     onClick={() => setTheme(opt.value)}
                     className={cn(
                       "h-auto flex flex-col items-center justify-center p-6 rounded-2xl border-2 gap-2 text-center transition-all",
+                      isActive
+                        ? "border-primary bg-primary/10 text-primary"
+                        : "border-border hover:bg-muted"
+                    )}
+                  >
+                    <Icon className={cn("h-7 w-7", opt.iconColor)} />
+                    <span className="text-sm font-bold">{opt.label}</span>
+                    <span className="text-xs text-muted-foreground font-normal">
+                      {opt.description}
+                    </span>
+                  </Button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-4 border-t">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+              <Blocks className="h-3.5 w-3.5 text-amber-500" />
+              Neo-Brutalism
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {NEO_BRUTALISM_THEMES.map((opt) => {
+                const Icon = opt.icon;
+                const isActive = theme === opt.value;
+                return (
+                  <Button
+                    key={opt.value}
+                    type="button"
+                    variant="outline"
+                    onClick={() => setTheme(opt.value)}
+                    className={cn(
+                      "h-auto flex flex-col items-center justify-center p-6 rounded-xl border-2 gap-2 text-center transition-all",
                       isActive
                         ? "border-primary bg-primary/10 text-primary"
                         : "border-border hover:bg-muted"

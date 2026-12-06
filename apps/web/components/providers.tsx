@@ -25,6 +25,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
             "liquid-glass-light",
             "liquid-glass-dark",
             "liquid-glass-system",
+            "neo-brutalism-light",
+            "neo-brutalism-dark",
+            "neo-brutalism-system",
           ]}
         >
           <TooltipProvider>{children}</TooltipProvider>
