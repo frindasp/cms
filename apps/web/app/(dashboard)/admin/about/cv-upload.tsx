@@ -6,30 +6,32 @@ import { Loader2, Upload, X } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@workspace/ui/components/button"
 import { useTranslation } from "@/components/language-provider"
+import type { Bio } from "@/lib/bilingual"
 import { uploadCv } from "@/lib/upload-cv"
 import { CvViewer } from "./cv-viewer"
 
 const MAX_MB = 20
 
 interface CvUploadProps {
-  /** URL of the PDF, or "". */
-  value: string
+  /** Both languages, so the viewer can switch between them. */
+  content: Record<"en" | "id", Bio>
   onChange: (url: string) => void
   /** Names the language. */
   label: string
-  lang: string
+  lang: "en" | "id"
   /** More buttons. */
   children?: ReactNode
 }
 
 export function CvUpload({
-  value,
+  content,
   onChange,
   label,
   lang,
   children,
 }: CvUploadProps) {
   const { t } = useTranslation()
+  const value = content[lang].cv
   const input = useRef<HTMLInputElement>(null)
 
   const upload = useMutation({
@@ -79,7 +81,7 @@ export function CvUpload({
         )}
         {value ? t.about.cvReplace : label}
       </Button>
-      {value && <CvViewer url={value} />}
+      {value && <CvViewer content={content} lang={lang} />}
       {children}
       {value && (
         <Button

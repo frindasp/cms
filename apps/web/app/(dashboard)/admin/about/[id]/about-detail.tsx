@@ -79,7 +79,7 @@ export function AboutDetail({ item }: { item: AboutItem }) {
               )}
               <div className="mt-4 border-t pt-4 text-sm">
                 {content[key].cv ? (
-                  <CvViewer url={content[key].cv} />
+                  <CvViewer content={content} lang={key} />
                 ) : (
                   <span className="text-muted-foreground">{t.about.cvEmpty}</span>
                 )}

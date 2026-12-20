@@ -272,7 +272,7 @@ export function AboutForm({ item }: { item?: AboutItem }) {
               <CvUpload
                 label={key === "id" ? t.about.cvUploadId : t.about.cvUploadEn}
                 lang={key}
-                value={content[key].cv}
+                content={content}
                 onChange={(cv) => {
                   update(key, { cv })
                   setCvDraft(key)

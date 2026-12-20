@@ -307,14 +307,14 @@ export default function AdminAboutPage() {
                     </TableCell>
                     <TableCell onClick={(e) => e.stopPropagation()} className="whitespace-nowrap">
                       {content.en.cv ? (
-                        <CvViewer url={content.en.cv} />
+                        <CvViewer content={content} lang="en" />
                       ) : (
                         <span className="text-muted-foreground">-</span>
                       )}
                     </TableCell>
                     <TableCell onClick={(e) => e.stopPropagation()} className="whitespace-nowrap">
                       {content.id.cv ? (
-                        <CvViewer url={content.id.cv} />
+                        <CvViewer content={content} lang="id" />
                       ) : (
                         <span className="text-muted-foreground">-</span>
                       )}
