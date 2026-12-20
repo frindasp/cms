@@ -14,8 +14,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card";
+import { useTranslation } from "@/components/language-provider";
 
 export default function AdminSettingsPage() {
+  const { t } = useTranslation();
   const { data: session, update } = useSession();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -78,13 +80,13 @@ export default function AdminSettingsPage() {
     <div className="flex flex-col h-full space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-          Settings
+          {t.sidebar.menu === "Menu" ? "Pengaturan" : "Settings"}
         </h2>
       </div>
 
       <Card className="w-full flex-1 flex flex-col">
         <CardHeader>
-          <CardTitle>Profile & Avatar</CardTitle>
+          <CardTitle>{t.settings.profileAvatar}</CardTitle>
           <CardDescription>
             Perbarui avatar, nama, dan email akun Anda.
           </CardDescription>
@@ -117,19 +119,19 @@ export default function AdminSettingsPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="profile-name">Nama</Label>
+              <Label htmlFor="profile-name">{t.users.name}</Label>
               <Input
                 id="profile-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Nama lengkap"
+                placeholder={t.users.name}
                 required
                 disabled={isSaving}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="profile-email">Email</Label>
+              <Label htmlFor="profile-email">{t.users.email}</Label>
               <Input
                 id="profile-email"
                 type="email"
@@ -147,7 +149,7 @@ export default function AdminSettingsPage() {
               ) : (
                 <Save className="mr-2 h-4 w-4" />
               )}
-              Simpan Perubahan
+              {t.about.saveChanges}
             </Button>
           </form>
         </CardContent>
