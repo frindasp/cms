@@ -6,6 +6,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { computePeriodLabel } from "@/lib/period-label"
 import { ExperienceImageUploader } from "@/components/experience-image-uploader"
+import { useTranslation } from "@/components/language-provider"
 import { Button } from "@workspace/ui/components/button"
 import { Badge } from "@workspace/ui/components/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card"
@@ -90,6 +91,7 @@ interface ExperienceDetailClientProps {
 const emptyPortfolio = { title: "", description: "" }
 
 export function ExperienceDetailClient({ experience: initial }: ExperienceDetailClientProps) {
+  const { t } = useTranslation()
   const router = useRouter()
   const queryClient = useQueryClient()
   const [exp, setExp] = useState(initial)
@@ -109,7 +111,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
           order: exp.portfolios.length,
         }),
       })
-      if (!res.ok) throw new Error("Failed to create portfolio")
+      if (!res.ok) throw new Error(t.experiences.createPortfolioError)
       return res.json()
     },
     onSuccess: (portfolio) => {
@@ -124,7 +126,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
   const deletePortfolioMutation = useMutation({
     mutationFn: async (id: string) => {
       const res = await fetch(`/api/portfolios/${id}`, { method: "DELETE" })
-      if (!res.ok) throw new Error("Failed to delete")
+      if (!res.ok) throw new Error(t.experiences.deleteError)
       return id
     },
     onSuccess: (id) => {
@@ -150,12 +152,12 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
         </div>
         <div className="flex items-center gap-2">
           <Badge variant={exp.isActive ? "default" : "secondary"}>
-            {exp.isActive ? "Active" : "Hidden"}
+            {exp.isActive ? t.experiences.active : t.experiences.hidden}
           </Badge>
           <Button variant="outline" size="sm" asChild>
             <Link href={`/admin/experiences/${exp.id}/edit`}>
               <Pencil className="w-3.5 h-3.5 mr-1.5" />
-              Edit
+              {t.common.edit}
             </Link>
           </Button>
         </div>
@@ -206,7 +208,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               <Zap className="w-4 h-4 text-primary" />
-              Skills
+              {t.experiences.skills}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -225,7 +227,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
       {exp.description.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Description</CardTitle>
+            <CardTitle className="text-base">{t.experiences.description}</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2">
@@ -245,7 +247,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
             <ImageIcon className="w-4 h-4" />
-            Images
+            {t.experiences.images}
             <Badge variant="secondary" className="text-xs">{exp.images.length}</Badge>
           </CardTitle>
         </CardHeader>
@@ -264,7 +266,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
           <div className="flex items-center justify-between">
             <CardTitle className="text-base flex items-center gap-2">
               <FolderOpen className="w-4 h-4" />
-              Portfolio Items
+              {t.experiences.portfolioItems}
               <Badge variant="secondary" className="text-xs">{exp.portfolios.length}</Badge>
             </CardTitle>
             <Dialog open={isAddPortfolioOpen} onOpenChange={(open) => {
@@ -274,12 +276,12 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
               <DialogTrigger asChild>
                 <Button size="sm" variant="outline" className="gap-1.5">
                   <Plus className="w-3.5 h-3.5" />
-                  Add
+                  {t.common.add}
                 </Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Add Portfolio Item</DialogTitle>
+                  <DialogTitle>{t.experiences.addPortfolioItem}</DialogTitle>
                 </DialogHeader>
                 <form
                   className="space-y-4"
@@ -289,10 +291,10 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
                   }}
                 >
                   <div className="space-y-2">
-                    <Label htmlFor="ptitle">Title *</Label>
+                    <Label htmlFor="ptitle">{t.experiences.titleRequired}</Label>
                     <Input
                       id="ptitle"
-                      placeholder="e.g. Residential House Renovation"
+                      placeholder={t.experiences.titlePlaceholder}
                       value={portfolioForm.title}
                       onChange={(e) => setPortfolioForm((p) => ({ ...p, title: e.target.value }))}
                       autoFocus
@@ -300,10 +302,10 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="pdesc">Description</Label>
+                    <Label htmlFor="pdesc">{t.experiences.description}</Label>
                     <Textarea
                       id="pdesc"
-                      placeholder="Brief description of this project…"
+                      placeholder={t.experiences.descriptionPlaceholder}
                       rows={3}
                       value={portfolioForm.description}
                       onChange={(e) => setPortfolioForm((p) => ({ ...p, description: e.target.value }))}
@@ -317,7 +319,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
                     className="w-full"
                     disabled={createPortfolioMutation.isPending || !portfolioForm.title.trim()}
                   >
-                    {createPortfolioMutation.isPending ? "Creating…" : "Create Portfolio Item"}
+                    {createPortfolioMutation.isPending ? t.experiences.creating : t.experiences.createPortfolioItem}
                   </Button>
                 </form>
               </DialogContent>
@@ -328,8 +330,8 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
           {exp.portfolios.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
               <FolderOpen className="w-8 h-8 mx-auto mb-2 opacity-40" />
-              <p className="text-sm">No portfolio items yet for this experience.</p>
-              <p className="text-xs mt-1">Add projects/work done at {exp.company}.</p>
+              <p className="text-sm">{t.experiences.noPortfolioItems}</p>
+              <p className="text-xs mt-1">{t.experiences.addProjectsAt.replace("{company}", exp.company)}</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -362,18 +364,18 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Delete Portfolio Item?</AlertDialogTitle>
+                          <AlertDialogTitle>{t.experiences.deletePortfolioTitle}</AlertDialogTitle>
                           <AlertDialogDescription>
-                            Delete <strong>{p.title}</strong>? This cannot be undone.
+                            {t.experiences.deletePortfolioDesc.replace("{title}", p.title)}
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogCancel>{t.common.cancel}</AlertDialogCancel>
                           <AlertDialogAction
                             onClick={() => deletePortfolioMutation.mutate(p.id)}
                             className="bg-destructive hover:bg-destructive/90"
                           >
-                            Delete
+                            {t.common.delete}
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>

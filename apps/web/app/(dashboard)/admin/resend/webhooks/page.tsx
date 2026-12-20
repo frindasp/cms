@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "@/components/data-table";
 import { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@workspace/ui/components/badge";
+import { useTranslation } from "@/components/language-provider";
 
 type Webhook = {
   id: string;
@@ -14,13 +15,14 @@ type Webhook = {
 };
 
 export default function WebhooksPage() {
+  const { t } = useTranslation();
   const { data, isLoading, error } = useQuery({
     queryKey: ["webhooks"],
     queryFn: async () => {
       const res = await fetch(`/api/webhooks`);
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(err.error || "Failed to fetch webhooks");
+        throw new Error(err.error || t.resend.fetchWebhooksError);
       }
       return res.json();
     },
@@ -38,7 +40,7 @@ export default function WebhooksPage() {
     },
     {
       accessorKey: "endpoint",
-      header: "Endpoint",
+      header: t.resend.endpoint,
       cell: ({ row }) => (
         <span className="font-medium text-primary">
           {row.getValue("endpoint")}
@@ -47,7 +49,7 @@ export default function WebhooksPage() {
     },
     {
       accessorKey: "events",
-      header: "Events",
+      header: t.resend.events,
       cell: ({ row }) => {
         const events: string[] = row.getValue("events");
         return (
@@ -63,7 +65,7 @@ export default function WebhooksPage() {
     },
     {
       accessorKey: "status",
-      header: "Status",
+      header: t.resend.status,
       cell: ({ row }) => {
         const status: string = row.getValue("status");
         return (
@@ -78,7 +80,7 @@ export default function WebhooksPage() {
     },
     {
       accessorKey: "created_at",
-      header: "Created At",
+      header: t.resend.createdAt,
       cell: ({ row }) => new Date(row.getValue("created_at")).toLocaleString(),
     },
   ];
@@ -87,16 +89,16 @@ export default function WebhooksPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Resend Webhooks</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t.resend.webhooksTitle}</h1>
           <p className="text-muted-foreground">
-            Manage and view your configured webhooks from Resend.
+            {t.resend.webhooksSubtitle}
           </p>
         </div>
       </div>
 
       {error ? (
         <div className="rounded-md bg-destructive/15 p-4 text-sm text-destructive font-medium border border-destructive/20">
-          Error: {(error as Error).message}
+          {t.resend.errorPrefix}: {(error as Error).message}
         </div>
       ) : (
         <DataTable

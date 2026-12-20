@@ -16,47 +16,49 @@ type WebhookEmail = {
 import { Button } from "@workspace/ui/components/button";
 import { Eye } from "lucide-react";
 import Link from "next/link";
-
-const columns: ColumnDef<WebhookEmail>[] = [
-  {
-    id: "actions",
-    cell: ({ row }) => {
-      const email = row.original;
-      return (
-        <Link href={`/admin/resend/received/${email.id}`}>
-          <Button variant="ghost" size="icon">
-            <Eye className="h-4 w-4" />
-          </Button>
-        </Link>
-      );
-    },
-  },
-  {
-    accessorKey: "from",
-    header: "From",
-  },
-  {
-    accessorKey: "subject",
-    header: "Subject",
-  },
-  {
-    accessorKey: "createdAt",
-    header: "Received At",
-    cell: ({ row }) => {
-      return new Date(row.getValue("createdAt")).toLocaleString();
-    },
-  },
-];
+import { useTranslation } from "@/components/language-provider";
 
 export default function ReceivedEmailsPage() {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const limit = 10;
+
+  const columns: ColumnDef<WebhookEmail>[] = [
+    {
+      id: "actions",
+      cell: ({ row }) => {
+        const email = row.original;
+        return (
+          <Link href={`/admin/resend/received/${email.id}`}>
+            <Button variant="ghost" size="icon">
+              <Eye className="h-4 w-4" />
+            </Button>
+          </Link>
+        );
+      },
+    },
+    {
+      accessorKey: "from",
+      header: t.resend.from,
+    },
+    {
+      accessorKey: "subject",
+      header: t.resend.subject,
+    },
+    {
+      accessorKey: "createdAt",
+      header: t.resend.receivedAt,
+      cell: ({ row }) => {
+        return new Date(row.getValue("createdAt")).toLocaleString();
+      },
+    },
+  ];
 
   const { data, isLoading } = useQuery({
     queryKey: ["received-emails", page],
     queryFn: async () => {
       const res = await fetch(`/api/resend/received?page=${page}&limit=${limit}`);
-      if (!res.ok) throw new Error("Failed to fetch");
+      if (!res.ok) throw new Error(t.resend.fetchReceivedError);
       return res.json();
     },
   });
@@ -65,9 +67,9 @@ export default function ReceivedEmailsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Webhook Emails</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t.resend.receivedTitle}</h1>
           <p className="text-muted-foreground">
-            View all emails captured via incoming webhooks.
+            {t.resend.receivedSubtitle}
           </p>
         </div>
       </div>

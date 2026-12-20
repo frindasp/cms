@@ -9,6 +9,7 @@ import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
 import { RefreshCcw } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@workspace/ui/components/dialog";
+import { useTranslation } from "@/components/language-provider";
 
 type SentEmail = {
   id: string;
@@ -20,6 +21,7 @@ type SentEmail = {
 };
 
 export default function SentEmailsPage() {
+  const { t } = useTranslation();
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [isSyncOpen, setIsSyncOpen] = useState(false);
@@ -30,7 +32,7 @@ export default function SentEmailsPage() {
       const res = await fetch(`/api/resend/emails`);
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(err.error || "Failed to fetch sent emails");
+        throw new Error(err.error || t.resend.fetchSentError);
       }
       return res.json();
     },
@@ -52,12 +54,12 @@ export default function SentEmailsPage() {
         method: "POST",
         body: JSON.stringify({ startDate, endDate }),
       });
-      if (!res.ok) throw new Error("Sync failed");
+      if (!res.ok) throw new Error(t.resend.syncFailed);
       return res.json();
     },
     onSuccess: () => {
       setIsSyncOpen(false);
-      alert("Sync completed successfully!");
+      alert(t.resend.syncSuccess);
     }
   });
 
@@ -68,7 +70,7 @@ export default function SentEmailsPage() {
   const columns: ColumnDef<SentEmail>[] = [
     {
       accessorKey: "subject",
-      header: "Subject",
+      header: t.resend.subject,
       cell: ({ row }) => (
         <span className="font-medium text-foreground">
           {row.getValue("subject")}
@@ -77,7 +79,7 @@ export default function SentEmailsPage() {
     },
     {
       accessorKey: "to",
-      header: "Recipient",
+      header: t.resend.recipient,
       cell: ({ row }) => {
         const to: string[] = row.getValue("to");
         return (
@@ -93,7 +95,7 @@ export default function SentEmailsPage() {
     },
     {
       accessorKey: "from",
-      header: "Sender",
+      header: t.resend.sender,
       cell: ({ row }) => (
         <span className="text-sm text-muted-foreground">
           {row.getValue("from")}
@@ -102,7 +104,7 @@ export default function SentEmailsPage() {
     },
     {
       accessorKey: "last_event",
-      header: "Status",
+      header: t.resend.status,
       cell: ({ row }) => {
         const status: string = row.getValue("last_event");
         const getVariant = (s: string) => {
@@ -124,7 +126,7 @@ export default function SentEmailsPage() {
     },
     {
       accessorKey: "created_at",
-      header: "Sent At",
+      header: t.resend.sentAt,
       cell: ({ row }) => new Date(row.getValue("created_at")).toLocaleString(),
     },
   ];
@@ -133,9 +135,9 @@ export default function SentEmailsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Sent Emails</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t.resend.sentTitle}</h1>
           <p className="text-muted-foreground">
-            View all emails sent out via your Resend API.
+            {t.resend.sentSubtitle}
           </p>
         </div>
         
@@ -155,14 +157,14 @@ export default function SentEmailsPage() {
           />
           <Button onClick={handleOpenSync} className="w-full sm:w-auto whitespace-nowrap">
             <RefreshCcw className="mr-2 h-4 w-4" />
-            Check & Sync
+            {t.resend.checkAndSync}
           </Button>
         </div>
       </div>
 
       {error ? (
         <div className="rounded-md bg-destructive/15 p-4 text-sm text-destructive font-medium border border-destructive/20">
-          Error: {(error as Error).message}
+          {t.resend.errorPrefix}: {(error as Error).message}
         </div>
       ) : (
         <DataTable
@@ -179,23 +181,23 @@ export default function SentEmailsPage() {
       <Dialog open={isSyncOpen} onOpenChange={setIsSyncOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Sync Resend Emails with Database</DialogTitle>
+            <DialogTitle>{t.resend.syncTitle}</DialogTitle>
             <DialogDescription>
-              We found differences between Resend's Sent Emails API and your local Database for the selected date range. Do you want to synchronize them now?
+              {t.resend.syncDesc}
             </DialogDescription>
           </DialogHeader>
           <div className="py-4">
             <p className="text-sm text-muted-foreground">
-              By syncing, missing emails from Resend will be stored in your database to ensure data parity.
+              {t.resend.syncHint}
             </p>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsSyncOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setIsSyncOpen(false)}>{t.common.cancel}</Button>
             <Button 
               onClick={() => syncMutation.mutate()} 
               disabled={syncMutation.isPending}
             >
-              {syncMutation.isPending ? "Syncing..." : "Sync Now"}
+              {syncMutation.isPending ? t.resend.syncing : t.resend.syncNow}
             </Button>
           </DialogFooter>
         </DialogContent>
