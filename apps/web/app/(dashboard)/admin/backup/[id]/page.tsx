@@ -91,6 +91,52 @@ import {
 import { toast } from "sonner";
 import { format } from "date-fns";
 
+interface BackupLogItem {
+  id: string;
+  fileName: string | null;
+  status: string;
+  error: string | null;
+  fileSize: string | number | null;
+  createdAt: string;
+}
+
+interface BackupSchemaItem {
+  name: string;
+  tableCount?: number;
+  sizeBytes: number;
+}
+
+interface BackupConfigSummary {
+  id: string;
+  name: string;
+  databaseType: string;
+}
+
+interface BackupConfigDetail extends BackupConfigSummary {
+  host: string;
+  port: number;
+  databaseName: string;
+  username: string;
+  password: string;
+  options: unknown;
+  backups?: BackupLogItem[];
+}
+
+interface EditConfigValues {
+  databaseType?: string;
+  host?: string;
+  port?: number;
+  databaseName?: string;
+  username?: string;
+  password?: string;
+  options?: string;
+}
+
+interface ApiMessageResponse {
+  message?: string;
+  error?: string;
+}
+
 export default function BackupDetailPage() {
   const { t } = useTranslation();
   const params = useParams();
@@ -114,9 +160,9 @@ export default function BackupDetailPage() {
 
   // Inline editing state
   const [editingSection, setEditingSection] = useState<string | null>(null);
-  const [editValues, setEditValues] = useState<any>({});
+  const [editValues, setEditValues] = useState<EditConfigValues>({});
 
-  const { data: allConfigs } = useQuery({
+  const { data: allConfigs } = useQuery<BackupConfigSummary[]>({
     queryKey: ["backup-configs", "all"],
     queryFn: async () => {
       const res = await fetch(`${API_ROUTES.BACKUP}?page=1&limit=100`);
@@ -126,7 +172,7 @@ export default function BackupDetailPage() {
     enabled: cloneDialogOpen,
   });
 
-  const { data: sourceConfigDetails } = useQuery({
+  const { data: sourceConfigDetails } = useQuery<BackupConfigDetail | undefined>({
     queryKey: ["backup-config", cloneSourceId],
     queryFn: async () => {
       const res = await fetch(`${API_ROUTES.BACKUP}/${cloneSourceId}`);
@@ -136,7 +182,7 @@ export default function BackupDetailPage() {
     enabled: !!cloneSourceId && cloneDialogOpen,
   });
 
-  const { data: config, isLoading } = useQuery({
+  const { data: config, isLoading } = useQuery<BackupConfigDetail | undefined>({
     queryKey: ["backup-config", id],
     queryFn: async () => {
       const res = await fetch(`${API_ROUTES.BACKUP}/${id}`);
@@ -145,7 +191,7 @@ export default function BackupDetailPage() {
     },
   });
 
-  const { data: schemas, isLoading: isLoadingSchemas } = useQuery({
+  const { data: schemas = [], isLoading: isLoadingSchemas } = useQuery<BackupSchemaItem[]>({
     queryKey: ["backup-schemas", id],
     queryFn: async () => {
       const res = await fetch(`${API_ROUTES.BACKUP}/${id}/schemas`);
@@ -188,7 +234,7 @@ export default function BackupDetailPage() {
       });
       queryClient.invalidateQueries({ queryKey: ["backup-config", id] });
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast.error("Backup failed", {
         description: error.message
       });
@@ -216,7 +262,7 @@ export default function BackupDetailPage() {
       setCloneSourceId("");
       setCloneLogId("");
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast.error("Failed to backup from source", {
         description: error.message
       });
@@ -239,7 +285,7 @@ export default function BackupDetailPage() {
       queryClient.invalidateQueries({ queryKey: ["backup-config", id] });
       setRollbackLogId(null);
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast.error("Rollback failed", {
         description: error.message
       });
@@ -264,7 +310,7 @@ export default function BackupDetailPage() {
       queryClient.invalidateQueries({ queryKey: ["backup-config", id] });
       setRestoreLogId(null);
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast.error("Restore failed", {
         description: error.message
       });
@@ -281,12 +327,12 @@ export default function BackupDetailPage() {
       if (!res.ok) throw new Error(data.error || "Failed to drop schema");
       return data;
     },
-    onSuccess: (data: any) => {
+    onSuccess: (data: ApiMessageResponse) => {
       toast.success(data.message);
       queryClient.invalidateQueries({ queryKey: ["backup-schemas", id] });
       setSchemaToDrop(null);
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast.error("Failed to drop schema", {
         description: error.message
       });
@@ -302,11 +348,11 @@ export default function BackupDetailPage() {
       if (!res.ok) throw new Error(data.error || "Failed to switch schema");
       return data.data;
     },
-    onSuccess: (data: any) => {
+    onSuccess: (data: BackupConfigDetail) => {
       router.push(`/admin/backup/${data.id}`);
       toast.success(`Switched to ${data.databaseName}`);
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast.error("Failed to switch schema", {
         description: error.message
       });
@@ -314,7 +360,7 @@ export default function BackupDetailPage() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async (values: any) => {
+    mutationFn: async (values: Record<string, unknown>) => {
       const res = await fetch(`${API_ROUTES.BACKUP}/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -329,7 +375,7 @@ export default function BackupDetailPage() {
       queryClient.invalidateQueries({ queryKey: ["backup-config", id] });
       setEditingSection(null);
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast.error("Update failed", { description: error.message });
     }
   });
@@ -355,8 +401,8 @@ export default function BackupDetailPage() {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Connection failed");
         return data;
-      } catch (err: any) {
-        if (err.name === 'AbortError') {
+      } catch (err: unknown) {
+        if (err instanceof Error && err.name === 'AbortError') {
           throw new Error("Connection testing timed out after 20 seconds.");
         }
         throw err;
@@ -368,7 +414,7 @@ export default function BackupDetailPage() {
         description: data.message
       });
     },
-    onError: (error: any, variables, context) => {
+    onError: (error: Error, variables, context) => {
       toast.error("Connection failed", {
         id: context?.toastId,
         description: error.message
@@ -377,6 +423,7 @@ export default function BackupDetailPage() {
   });
 
   const startEditing = (section: string) => {
+    if (!config) return;
     setEditingSection(section);
     setEditValues({
       databaseType: config.databaseType,
@@ -390,11 +437,11 @@ export default function BackupDetailPage() {
   };
 
   const handleSave = () => {
-    const valuesToSave = { ...editValues };
+    const valuesToSave: Record<string, unknown> = { ...editValues };
     if (editingSection === 'connection') {
       try {
-        valuesToSave.options = valuesToSave.options ? JSON.parse(valuesToSave.options) : null;
-      } catch (e) {
+        valuesToSave.options = editValues.options ? JSON.parse(editValues.options) : null;
+      } catch {
         toast.error("Invalid JSON in Extra Options");
         return;
       }
@@ -684,7 +731,7 @@ export default function BackupDetailPage() {
                   No backups recorded yet.
                 </div>
               ) : (
-                config.backups.map((backup: any) => (
+                (config.backups || []).map((backup) => (
                   <div key={backup.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 border rounded-lg hover:bg-muted/30 transition-colors gap-4">
                     <div className="flex items-start gap-4">
                       <div className="mt-1">
@@ -784,8 +831,8 @@ export default function BackupDetailPage() {
                 <tbody className="divide-y">
                   {isLoadingSchemas ? (
                     <tr><td colSpan={4} className="px-4 py-8 text-center text-muted-foreground italic">Fetching data...</td></tr>
-                  ) : schemas?.length > 0 ? (
-                    schemas.map((s: any) => (
+                  ) : schemas.length > 0 ? (
+                    schemas.map((s) => (
                       <tr 
                         key={s.name} 
                         className={`group cursor-pointer hover:bg-muted/50 transition-colors ${s.name === (config.databaseType === "SUPABASE" ? (config.databaseName.split('/')[1] || 'public') : config.databaseName) ? "bg-emerald-500/10 font-medium" : ""}`}
@@ -930,7 +977,7 @@ export default function BackupDetailPage() {
                     className="w-full justify-between font-normal"
                   >
                     {cloneSourceId
-                      ? allConfigs?.find((c: any) => c.id === cloneSourceId)?.name
+                      ? allConfigs?.find((c) => c.id === cloneSourceId)?.name
                       : "Select configuration..."}
                     <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                   </Button>
@@ -941,7 +988,7 @@ export default function BackupDetailPage() {
                     <CommandList>
                       <CommandEmpty>No configuration found.</CommandEmpty>
                       <CommandGroup>
-                        {allConfigs?.filter((c: any) => c.id !== id).map((c: any) => (
+                        {allConfigs?.filter((c) => c.id !== id).map((c) => (
                           <CommandItem
                             key={c.id}
                             value={c.name}
@@ -979,7 +1026,7 @@ export default function BackupDetailPage() {
                       className="w-full justify-between font-normal"
                     >
                       {cloneLogId
-                        ? sourceConfigDetails?.backups?.find((b: any) => b.id === cloneLogId)?.fileName
+                        ? sourceConfigDetails?.backups?.find((b) => b.id === cloneLogId)?.fileName
                         : "Select backup..."}
                       <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                     </Button>
@@ -991,11 +1038,11 @@ export default function BackupDetailPage() {
                         <CommandEmpty>No backup found.</CommandEmpty>
                         <CommandGroup>
                           {sourceConfigDetails?.backups
-                            ?.filter((b: any) => b.status === "SUCCESS")
-                            .map((b: any) => (
+                            ?.filter((b) => b.status === "SUCCESS")
+                            .map((b) => (
                               <CommandItem
                                 key={b.id}
-                                value={b.fileName}
+                                value={b.fileName || ""}
                                 onSelect={() => {
                                   setCloneLogId(b.id);
                                   setOpenLog(false);
