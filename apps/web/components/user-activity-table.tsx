@@ -8,6 +8,7 @@ import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import { cn } from "@workspace/ui/lib/utils";
 import { useEffect, useState } from "react";
+import { useTranslation } from "@/components/language-provider";
 
 type Activity = {
   id: string;
@@ -34,6 +35,7 @@ interface UserActivityTableProps {
 }
 
 export function UserActivityTable({ userId, pageSize = 10, scrollToId }: UserActivityTableProps) {
+  const { t } = useTranslation();
   const [pageIndex, setPageIndex] = useState(1);
 
   const { data, isLoading } = useQuery({
@@ -45,7 +47,7 @@ export function UserActivityTable({ userId, pageSize = 10, scrollToId }: UserAct
       url.searchParams.set("limit", pageSize.toString());
       
       const res = await fetch(url.toString());
-      if (!res.ok) throw new Error("Failed to fetch activities");
+      if (!res.ok) throw new Error(t.activity.fetchError);
       return res.json();
     },
   });
@@ -64,7 +66,7 @@ export function UserActivityTable({ userId, pageSize = 10, scrollToId }: UserAct
   const columns: ColumnDef<Activity>[] = [
     {
       accessorKey: "createdAt",
-      header: "Time",
+      header: t.activity.time,
       cell: ({ row }) => (
         <div className="flex flex-col">
           <span className="font-medium text-xs">
@@ -78,10 +80,10 @@ export function UserActivityTable({ userId, pageSize = 10, scrollToId }: UserAct
     },
     {
       accessorKey: "User",
-      header: "User",
+      header: t.activity.user,
       cell: ({ row }) => {
         const user = row.original.User;
-        if (!user) return <span className="text-muted-foreground">System</span>;
+        if (!user) return <span className="text-muted-foreground">{t.activity.system}</span>;
         return (
           <Link 
             href={`/admin/users/${user.id}`}
@@ -94,7 +96,7 @@ export function UserActivityTable({ userId, pageSize = 10, scrollToId }: UserAct
     },
     {
       accessorKey: "action",
-      header: "Action",
+      header: t.activity.action,
       cell: ({ row }) => (
         <Badge variant="outline" className={cn(
           "uppercase text-[10px]",
@@ -106,14 +108,14 @@ export function UserActivityTable({ userId, pageSize = 10, scrollToId }: UserAct
     },
     {
       accessorKey: "description",
-      header: "Description",
+      header: t.activity.description,
       cell: ({ row }) => (
         <span className="text-sm">{row.original.description || "-"}</span>
       ),
     },
     {
       accessorKey: "details",
-      header: "Device/IP",
+      header: t.activity.deviceIp,
       cell: ({ row }) => (
         <div className="flex flex-col text-[10px] text-muted-foreground">
           <span>{row.original.ipAddress}</span>
@@ -128,7 +130,7 @@ export function UserActivityTable({ userId, pageSize = 10, scrollToId }: UserAct
           href={`/admin/users/${row.original.userId || ""}?activityId=${row.original.id}`}
           className="text-xs text-muted-foreground hover:text-primary underline"
         >
-          View in Profile
+          {t.activity.viewInProfile}
         </Link>
       )
     }

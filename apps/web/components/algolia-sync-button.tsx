@@ -4,8 +4,10 @@ import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@workspace/ui/components/button";
+import { useTranslation } from "@/components/language-provider";
 
 export function AlgoliaSyncButton() {
+  const { t } = useTranslation();
   const [isSyncing, setIsSyncing] = useState(false);
 
   const handleSync = async () => {
@@ -14,12 +16,12 @@ export function AlgoliaSyncButton() {
       const res = await fetch("/api/algolia/sync", { method: "POST" });
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json.message || "Sync failed");
+        throw new Error(json.message || t.algolia.syncFailed);
       }
-      toast.success(`Berhasil sync ${json.count} record ke Algolia`);
+      toast.success(t.algolia.syncSuccess.replace("{count}", String(json.count)));
     } catch (error) {
       toast.error(
-        `Sync gagal: ${error instanceof Error ? error.message : String(error)}`
+        `${t.algolia.syncFailed}: ${error instanceof Error ? error.message : String(error)}`
       );
     } finally {
       setIsSyncing(false);
@@ -35,7 +37,7 @@ export function AlgoliaSyncButton() {
       className="gap-2"
     >
       <RefreshCw className={`h-4 w-4 ${isSyncing ? "animate-spin" : ""}`} />
-      {isSyncing ? "Syncing..." : "Sync Search Index"}
+      {isSyncing ? t.algolia.syncing : t.algolia.syncBtn}
     </Button>
   );
 }

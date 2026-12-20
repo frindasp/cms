@@ -87,6 +87,20 @@ export const translations = {
     activity: {
       title: "Aktivitas Pengguna",
       subtitle: "Lihat seluruh aktivitas administrator di platform.",
+      time: "Waktu",
+      user: "Pengguna",
+      system: "Sistem",
+      action: "Aksi",
+      description: "Deskripsi",
+      deviceIp: "Perangkat/IP",
+      viewInProfile: "Lihat di Profil",
+      fetchError: "Gagal memuat aktivitas",
+    },
+    algolia: {
+      syncBtn: "Sync Indeks Pencarian",
+      syncing: "Menyinkronkan...",
+      syncSuccess: "Berhasil sync {count} record ke Algolia",
+      syncFailed: "Sync gagal",
     },
     verificationTokens: {
       title: "Token Verifikasi",
@@ -249,6 +263,20 @@ export const translations = {
     activity: {
       title: "User Activity",
       subtitle: "View all administrator activities across the platform.",
+      time: "Time",
+      user: "User",
+      system: "System",
+      action: "Action",
+      description: "Description",
+      deviceIp: "Device/IP",
+      viewInProfile: "View in Profile",
+      fetchError: "Failed to fetch activities",
+    },
+    algolia: {
+      syncBtn: "Sync Search Index",
+      syncing: "Syncing...",
+      syncSuccess: "Successfully synced {count} records to Algolia",
+      syncFailed: "Sync failed",
     },
     verificationTokens: {
       title: "Verification Tokens",
