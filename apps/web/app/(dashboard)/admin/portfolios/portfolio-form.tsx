@@ -26,6 +26,7 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import { TagInput } from "@/components/tag-input"
 import { PortfolioImageUploader } from "@/components/portfolio-image-uploader"
+import { useTranslation } from "@/components/language-provider"
 
 interface ExperienceOption {
   id: string
@@ -166,7 +167,7 @@ export function PortfolioForm({ mode, initial }: PortfolioFormProps) {
         </Button>
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            {mode === "new" ? "Tambah Portfolio" : "Edit Portfolio"}
+            {mode === "new" ? useTranslation().t.portfolios.add : useTranslation().t.common.edit}
           </h1>
           <p className="text-muted-foreground mt-0.5 text-sm">
             {mode === "new" ? "Buat item portfolio baru." : "Perbarui data portfolio."}
@@ -356,12 +357,12 @@ export function PortfolioForm({ mode, initial }: PortfolioFormProps) {
               {saving ? (
                 <>
                   <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                  Menyimpan...
+                  {useTranslation().t.common.saving}
                 </>
               ) : (
                 <>
                   <Save className="w-5 h-5 mr-2" />
-                  Simpan Perubahan
+                  {useTranslation().t.about.saveChanges}
                 </>
               )}
             </Button>
