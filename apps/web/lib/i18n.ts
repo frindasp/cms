@@ -242,6 +242,13 @@ export const translations = {
     chat: {
       groupedChat: "Chat Grup",
       publicChat: "Chat Publik",
+      welcomeTitle: "Selamat datang di Chat Real-time",
+      signInPrompt: "Silakan masuk untuk bergabung dalam percakapan.",
+      loginBtn: "Masuk",
+      realtimeSubtitle: "Real-time didukung oleh Pusher",
+      noMessagesYet: "Belum ada pesan. Sapa sekarang!",
+      userFallback: "Pengguna",
+      typeMessagePlaceholder: "Ketik pesan Anda...",
     },
     messages: {
       title: "Pesan",
@@ -574,6 +581,13 @@ export const translations = {
     chat: {
       groupedChat: "Grouped Chat",
       publicChat: "Public Chat",
+      welcomeTitle: "Welcome to Real-time Chat",
+      signInPrompt: "Please sign in to join the conversation.",
+      loginBtn: "Login",
+      realtimeSubtitle: "Real-time powered by Pusher",
+      noMessagesYet: "No messages yet. Say hi!",
+      userFallback: "User",
+      typeMessagePlaceholder: "Type your message...",
     },
     messages: {
       title: "Messages",

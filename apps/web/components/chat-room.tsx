@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/av
 import { Send, User as UserIcon, Loader2 } from "lucide-react";
 import { cn } from "@workspace/ui/lib/utils";
 import { pusherClient } from "@/lib/pusher";
+import { useTranslation } from "@/components/language-provider";
 
 type Message = {
   id: string;
@@ -22,6 +23,7 @@ type Message = {
 };
 
 export default function ChatRoom() {
+  const { t } = useTranslation();
   const { data: session, status } = useSession();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -96,12 +98,12 @@ export default function ChatRoom() {
     return (
       <Card className="max-w-md mx-auto mt-12 overflow-hidden shadow-2xl border-primary/20 bg-card/50 backdrop-blur-sm">
         <CardHeader className="text-center">
-          <CardTitle>Welcome to Real-time Chat</CardTitle>
+          <CardTitle>{t.chat.welcomeTitle}</CardTitle>
         </CardHeader>
         <CardContent className="text-center space-y-4">
-          <p className="text-muted-foreground">Please sign in to join the conversation.</p>
+          <p className="text-muted-foreground">{t.chat.signInPrompt}</p>
           <Button asChild className="w-full">
-            <a href="/login">Login</a>
+            <a href="/login">{t.chat.loginBtn}</a>
           </Button>
         </CardContent>
       </Card>
@@ -123,9 +125,9 @@ export default function ChatRoom() {
             )} />
           </div>
           <div>
-            <CardTitle className="text-lg">Public Chat</CardTitle>
+            <CardTitle className="text-lg">{t.chat.publicChat}</CardTitle>
             <p className="text-xs text-muted-foreground ml-1">
-              Real-time powered by Pusher
+              {t.chat.realtimeSubtitle}
             </p>
           </div>
         </div>
@@ -140,7 +142,7 @@ export default function ChatRoom() {
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
                <Send className="h-8 w-8 text-primary" />
             </div>
-            <p className="text-lg font-medium">No messages yet. Say hi!</p>
+            <p className="text-lg font-medium">{t.chat.noMessagesYet}</p>
           </div>
         ) : (
           messages.map((msg, i) => {
@@ -155,7 +157,7 @@ export default function ChatRoom() {
               >
                 {msg.senderId !== "system" && !isMe && (
                    <span className="text-xs font-semibold mb-1 ml-1 text-primary/80">
-                      {msg.sender.name || "User"}
+                      {msg.sender.name || t.chat.userFallback}
                    </span>
                 )}
                 <div 
@@ -184,7 +186,7 @@ export default function ChatRoom() {
       <CardFooter className="p-4 border-t bg-card/40 backdrop-blur-md">
         <form onSubmit={sendMessage} className="flex w-full gap-2 relative">
           <Input 
-            placeholder="Type your message..." 
+            placeholder={t.chat.typeMessagePlaceholder} 
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={!connected || loading}
