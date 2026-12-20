@@ -12,6 +12,7 @@ import {
 } from "@workspace/ui/components/card";
 import { Button } from "@workspace/ui/components/button";
 import { cn } from "@workspace/ui/lib/utils";
+import { useTranslation } from "@/components/language-provider";
 
 const DEFAULT_THEMES = [
   {
@@ -86,6 +87,7 @@ const NEO_BRUTALISM_THEMES = [
 ];
 
 export default function AdminThemeSettingsPage() {
+  const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -108,7 +110,7 @@ export default function AdminThemeSettingsPage() {
         <CardHeader>
           <CardTitle>Tema Tampilan</CardTitle>
           <CardDescription>
-            Sesuaikan skema tema warna dan tampilan CMS.
+            {t.settings.themeSubtitle}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex-1 space-y-6">

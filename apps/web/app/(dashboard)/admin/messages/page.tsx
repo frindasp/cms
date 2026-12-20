@@ -7,6 +7,7 @@ import { MessageSquare } from "lucide-react";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { DataTable } from "@/components/data-table";
+import { useTranslation } from "@/components/language-provider";
 
 type Message = {
   id: string;
@@ -20,6 +21,7 @@ type Message = {
 };
 
 export default function MessagesPage() {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const limit = 10;
 
@@ -35,7 +37,7 @@ export default function MessagesPage() {
   const columns: ColumnDef<Message>[] = [
     {
       accessorKey: "content",
-      header: "Message",
+      header: t.messages.message,
       cell: ({ row }) => (
         <p className="max-w-md truncate" title={row.original.content}>
           {row.original.content}
@@ -43,7 +45,7 @@ export default function MessagesPage() {
       ),
     },
     {
-      header: "Sender",
+      header: t.messages.sender,
       cell: ({ row }) => {
         const m = row.original;
         const name = m.user?.name || m.contact?.name || m.senderEmail || "System";
@@ -52,7 +54,7 @@ export default function MessagesPage() {
     },
     {
       accessorKey: "isAdmin",
-      header: "Role",
+      header: t.messages.role,
       cell: ({ row }) => (
         <Badge variant={row.original.isAdmin ? "default" : "outline"}>
           {row.original.isAdmin ? "admin" : "user"}
@@ -61,11 +63,11 @@ export default function MessagesPage() {
     },
     {
       accessorKey: "senderEmail",
-      header: "Channel/Email",
+      header: t.messages.channelEmail,
     },
     {
       accessorKey: "createdAt",
-      header: "Created",
+      header: t.messages.created,
       cell: ({ row }) => new Date(row.original.createdAt).toLocaleString(),
     },
   ];
@@ -75,10 +77,10 @@ export default function MessagesPage() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
           <MessageSquare className="h-7 w-7" />
-          Messages
+          {t.messages.title}
         </h1>
         <p className="text-muted-foreground">
-          Semua message yang masuk ditampilkan di sini.
+          {t.messages.subtitle}
         </p>
       </div>
 

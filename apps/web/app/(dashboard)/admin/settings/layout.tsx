@@ -6,26 +6,20 @@ import { User, Palette } from "lucide-react";
 import { Button } from "@workspace/ui/components/button";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { cn } from "@workspace/ui/lib/utils";
-
-const SETTINGS_TABS = [
-  {
-    href: "/admin/settings",
-    label: "Profile & Avatar",
-    icon: User,
-  },
-  {
-    href: "/admin/settings/theme",
-    label: "Theme",
-    icon: Palette,
-  },
-];
+import { useTranslation } from "@/components/language-provider";
 
 export default function AdminSettingsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { t } = useTranslation();
   const pathname = usePathname();
+
+  const SETTINGS_TABS = [
+    { href: "/admin/settings", label: t.settings.profileAvatar, icon: User },
+    { href: "/admin/settings/theme", label: t.settings.theme, icon: Palette },
+  ];
 
   return (
     <div className="flex flex-col md:flex-row gap-6 h-[calc(100vh-8rem)] overflow-hidden">

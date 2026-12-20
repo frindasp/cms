@@ -40,6 +40,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@workspace/ui/components/tooltip";
+import { useTranslation } from "@/components/language-provider";
 
 interface AboutItem {
   id: string;
@@ -52,6 +53,7 @@ interface AboutItem {
 }
 
 export default function AdminAboutPage() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<"updatedAt" | "createdAt">("updatedAt");
@@ -185,15 +187,15 @@ export default function AdminAboutPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            About Management
+            {t.about.title}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Kelola konten About. Hanya data dengan status aktif yang tampil di portfolio.
+            {t.about.subtitle}
           </p>
         </div>
         <Button onClick={openCreate} className="gap-2">
           <Plus className="h-4 w-4" />
-          Add About
+          {t.about.addAbout}
         </Button>
       </div>
 
@@ -203,7 +205,7 @@ export default function AdminAboutPage() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari berdasarkan email, lokasi, atau konten..."
+            placeholder={t.about.searchPlaceholder}
             className="pl-9"
           />
         </div>
