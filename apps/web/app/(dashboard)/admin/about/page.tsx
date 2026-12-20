@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
@@ -335,10 +336,10 @@ export default function AdminAboutPage() {
                     </TooltipProvider>
                   </TableCell>
                   <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
-                    {new Date(item.createdAt).toLocaleString()}
+                    <DateHover date={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</DateHover>
                   </TableCell>
                   <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
-                    {new Date(item.updatedAt).toLocaleString()}
+                    <DateHover date={item.updatedAt}>{new Date(item.updatedAt).toLocaleString()}</DateHover>
                   </TableCell>
                 </TableRow>
               ))

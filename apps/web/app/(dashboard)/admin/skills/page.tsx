@@ -1,5 +1,6 @@
 "use client"
 
+import { DateHover } from "@/components/date-hover"
 import { useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ColumnDef } from "@tanstack/react-table"
@@ -139,11 +140,11 @@ export default function SkillsPage() {
       accessorKey: "createdAt",
       header: "Added",
       cell: ({ row }) =>
-        new Date(row.original.createdAt).toLocaleDateString("id-ID", {
+        <DateHover date={row.original.createdAt}>{new Date(row.original.createdAt).toLocaleDateString("id-ID", {
           day: "numeric",
           month: "short",
           year: "numeric",
-        }),
+        })}</DateHover>,
     },
   ]
 

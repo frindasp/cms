@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { DataTable } from "@/components/data-table";
@@ -106,7 +107,7 @@ export default function VerificationTokensPage() {
         const isExpired = expires < new Date();
         return (
           <div className="flex flex-col gap-1">
-            <span>{expires.toLocaleString()}</span>
+            <DateHover date={expires}>{expires.toLocaleString()}</DateHover>
             {isExpired && (
               <Badge variant="destructive" className="w-fit text-[10px] h-4">
                 Expired
@@ -119,7 +120,7 @@ export default function VerificationTokensPage() {
     {
       accessorKey: "createdAt",
       header: "Created",
-      cell: ({ row }) => new Date(row.getValue("createdAt")).toLocaleString(),
+      cell: ({ row }) => <DateHover date={row.getValue("createdAt")}>{new Date(row.getValue("createdAt")).toLocaleString()}</DateHover>,
     },
   ];
 

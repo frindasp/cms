@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -184,7 +185,7 @@ export default function UsersPage() {
     {
       accessorKey: "createdAt",
       header: "Joined",
-      cell: ({ row }) => new Date(row.getValue("createdAt")).toLocaleDateString(),
+      cell: ({ row }) => <DateHover date={row.getValue("createdAt")}>{new Date(row.getValue("createdAt")).toLocaleDateString()}</DateHover>,
     },
   ];
 

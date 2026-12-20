@@ -1,5 +1,6 @@
 "use client"
 
+import { DateHover } from "@/components/date-hover"
 import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { useState, useEffect, useRef } from "react"
 import {
@@ -346,10 +347,10 @@ export default function BackupQueryEditPage() {
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
                 <div>
-                  Created: {new Date(queryData.createdAt).toLocaleString()}
+                  Created: <DateHover date={queryData.createdAt}>{new Date(queryData.createdAt).toLocaleString()}</DateHover>
                 </div>
                 <div>
-                  Updated: {new Date(queryData.updatedAt).toLocaleString()}
+                  Updated: <DateHover date={queryData.updatedAt}>{new Date(queryData.updatedAt).toLocaleString()}</DateHover>
                 </div>
               </div>
             </CardContent>

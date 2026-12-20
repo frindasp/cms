@@ -1,5 +1,6 @@
 "use client"
 
+import { PeriodHover } from "@/components/date-hover"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import Link from "next/link"
 import { Card, CardContent } from "@workspace/ui/components/card"
@@ -181,7 +182,7 @@ export default function ExperiencesAdminPage() {
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <Calendar className="w-3 h-3" />
-                        {computePeriodLabel(exp.startDate, exp.endDate)}
+                        <PeriodHover startDate={exp.startDate} endDate={exp.endDate}>{computePeriodLabel(exp.startDate, exp.endDate)}</PeriodHover>
                       </span>
                       <span className="flex items-center gap-1">
                         <MapPin className="w-3 h-3" />

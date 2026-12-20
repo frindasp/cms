@@ -1,5 +1,6 @@
 "use client"
 
+import { DateHover } from "@/components/date-hover"
 import { useParams, useRouter } from "next/navigation"
 import {
   Plus,
@@ -163,13 +164,13 @@ export default function BackupQueriesListPage() {
                     <TableCell className="text-muted-foreground tabular-nums">
                       <div className="flex flex-col text-[11px]">
                         <span>
-                          {new Date(q.updatedAt).toLocaleDateString()}
+                          <DateHover date={q.updatedAt}>{new Date(q.updatedAt).toLocaleDateString()}</DateHover>
                         </span>
                         <span className="opacity-50">
-                          {new Date(q.updatedAt).toLocaleTimeString([], {
+                          <DateHover date={q.updatedAt}>{new Date(q.updatedAt).toLocaleTimeString([], {
                             hour: "2-digit",
                             minute: "2-digit",
-                          })}
+                          })}</DateHover>
                         </span>
                       </div>
                     </TableCell>

@@ -1,5 +1,6 @@
 "use client"
 
+import { PeriodHover } from "@/components/date-hover"
 import { useState } from "react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import Link from "next/link"
@@ -177,7 +178,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
             </div>
             <div className="flex items-center gap-2 text-sm">
               <Calendar className="w-4 h-4 text-muted-foreground" />
-              <span>{periodLabel}</span>
+              <span><PeriodHover startDate={exp.startDate} endDate={exp.endDate}>{periodLabel}</PeriodHover></span>
             </div>
             <div className="flex items-center gap-2 text-sm">
               <MapPin className="w-4 h-4 text-muted-foreground" />

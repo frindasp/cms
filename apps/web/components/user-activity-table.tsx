@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "./data-table";
 import { ColumnDef } from "@tanstack/react-table";
@@ -70,10 +71,10 @@ export function UserActivityTable({ userId, pageSize = 10, scrollToId }: UserAct
       cell: ({ row }) => (
         <div className="flex flex-col">
           <span className="font-medium text-xs">
-            {new Date(row.original.createdAt).toLocaleString()}
+            <DateHover date={row.original.createdAt}>{new Date(row.original.createdAt).toLocaleString()}</DateHover>
           </span>
           <span className="text-[10px] text-muted-foreground">
-            {formatDistanceToNow(new Date(row.original.createdAt))} ago
+            <DateHover date={row.original.createdAt}>{formatDistanceToNow(new Date(row.original.createdAt))} ago</DateHover>
           </span>
         </div>
       ),

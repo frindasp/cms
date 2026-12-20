@@ -6,6 +6,7 @@ import { X, ImageIcon, Loader2, Upload, Link as LinkIcon, Star, StarOff, Grid, P
 import { Button } from "@workspace/ui/components/button"
 import { Input } from "@workspace/ui/components/input"
 import { toast } from "sonner"
+import { useTranslation } from "@/components/language-provider"
 import {
   Dialog,
   DialogContent,
@@ -42,6 +43,7 @@ export function PortfolioImageUploader({
   images,
   onImagesChange,
 }: PortfolioImageUploaderProps) {
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
   const fileRef = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(false)
@@ -72,13 +74,13 @@ export function PortfolioImageUploader({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ imageId }),
       })
-      if (!res.ok) throw new Error("Delete failed")
+      if (!res.ok) throw new Error(t.uploader.deleteFailed)
       return res.json()
     },
     onSuccess: (_data, imageId) => {
       onImagesChange(images.filter((img) => img.id !== imageId))
       if (portfolioId) queryClient.invalidateQueries({ queryKey: ["portfolio", portfolioId] })
-      toast.success("Image removed")
+      toast.success(t.uploader.imageRemoved)
     },
   })
 
@@ -95,7 +97,7 @@ export function PortfolioImageUploader({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ imageId, isLogo }),
       })
-      if (!res.ok) throw new Error("Update failed")
+      if (!res.ok) throw new Error(t.uploader.updateFailed)
       return res.json()
     },
     onSuccess: (updatedImg) => {
@@ -109,7 +111,7 @@ export function PortfolioImageUploader({
 
   const uploadFiles = async (files: File[]) => {
     if (!portfolioId) {
-      toast.error("Please save the portfolio first before uploading images to server.")
+      toast.error(t.uploader.savePortfolioFirst)
       return
     }
     setUploading(true)
@@ -133,13 +135,13 @@ export function PortfolioImageUploader({
           }),
         })
 
-        if (!res.ok) throw new Error("Upload failed")
+        if (!res.ok) throw new Error(t.uploader.uploadFailed)
         const img = await res.json()
         uploadedImages.push(img)
       }
       onImagesChange([...images, ...uploadedImages])
       queryClient.invalidateQueries({ queryKey: ["portfolio", portfolioId] })
-      toast.success(`Uploaded ${files.length} image(s)`)
+      toast.success(t.uploader.uploadedCount.replace("{count}", String(files.length)))
     } catch (err: any) {
       toast.error(err.message)
     } finally {
@@ -173,7 +175,7 @@ export function PortfolioImageUploader({
       const img = await res.json()
       onImagesChange([...images, img])
       setUrlInput("")
-      toast.success("URL added")
+      toast.success(t.uploader.urlAdded)
     } catch (err: any) {
       toast.error(err.message)
     } finally {
@@ -205,7 +207,7 @@ export function PortfolioImageUploader({
       const img = await res.json()
       onImagesChange([...images, img])
       setIsPickerOpen(false)
-      toast.success("Image copied from experience")
+      toast.success(t.uploader.imageCopied)
     } catch (err: any) {
       toast.error(err.message)
     }
@@ -239,16 +241,16 @@ export function PortfolioImageUploader({
           <DialogTrigger asChild>
             <Button variant="outline" size="sm" className="gap-2 w-full border-dashed">
               <Grid className="w-4 h-4" />
-              Pick Images from Associated Experience
+              {t.uploader.pickFromExperience}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
-              <DialogTitle>Select from Experience Images</DialogTitle>
+              <DialogTitle>{t.uploader.selectExperienceImages}</DialogTitle>
             </DialogHeader>
             <div className="grid grid-cols-3 gap-3 mt-4">
               {expImages.length === 0 ? (
-                <p className="col-span-3 text-center py-8 text-muted-foreground">No images found for this experience.</p>
+                <p className="col-span-3 text-center py-8 text-muted-foreground">{t.uploader.noExperienceImages}</p>
               ) : (
                 expImages.map((img) => (
                   <div 
@@ -309,19 +311,19 @@ export function PortfolioImageUploader({
         >
           <Upload className="w-6 h-6 mx-auto mb-2 text-muted-foreground" />
           <p className="text-xs font-medium text-foreground">
-            {!portfolioId ? "Save portfolio first to upload files" : "Click or drag to upload ImageKit"}
+            {!portfolioId ? t.uploader.savePortfolioFirstShort : t.uploader.clickOrDragImageKit}
           </p>
         </div>
 
         <div className="flex gap-2">
           <Input 
-            placeholder="Or paste URL..." 
+            placeholder={t.uploader.pasteUrlShort}
             value={urlInput} 
             onChange={e => setUrlInput(e.target.value)}
             className="text-xs"
           />
           <Button variant="secondary" size="sm" onClick={handleUrlSubmit} disabled={!urlInput.trim()}>
-            Add
+            {t.common.add}
           </Button>
         </div>
       </div>

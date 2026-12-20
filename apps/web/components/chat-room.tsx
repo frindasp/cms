@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useEffect, useState, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@workspace/ui/components/card";
@@ -171,7 +172,7 @@ export default function ChatRoom() {
                 </div>
                 {msg.senderId !== "system" && (
                   <span className="text-[10px] text-muted-foreground mt-1 opacity-70">
-                     {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                     <DateHover date={msg.createdAt}>{new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</DateHover>
                   </span>
                 )}
               </div>

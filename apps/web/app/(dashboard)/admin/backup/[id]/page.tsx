@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import {
@@ -698,7 +699,7 @@ export default function BackupDetailPage() {
                       <div className="min-w-0 flex-1">
                         <p className="font-medium truncate">{backup.fileName || `backup_${backup.id.slice(0, 8)}`}</p>
                         <p className="text-sm text-muted-foreground">
-                          {new Date(backup.createdAt).toLocaleString()}
+                          <DateHover date={backup.createdAt}>{new Date(backup.createdAt).toLocaleString()}</DateHover>
                         </p>
                         {backup.error && (
                           <p className="text-xs text-destructive mt-1 font-medium italic line-clamp-2">

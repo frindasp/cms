@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { 
@@ -152,7 +153,7 @@ export default function BackupTablesPage() {
                         {table.sizeBytes !== undefined ? (table.sizeBytes / 1024 / 1024).toFixed(3) + ' MB' : '-'}
                       </td>
                       <td className="px-4 py-3 text-right text-muted-foreground">
-                        {table.createdAt ? new Date(table.createdAt).toLocaleDateString() : '-'}
+                        {table.createdAt ? <DateHover date={table.createdAt}>{new Date(table.createdAt).toLocaleDateString()}</DateHover> : '-'}
                       </td>
                     </tr>
                   ))

@@ -1,5 +1,6 @@
 "use client"
 
+import { PeriodHover } from "@/components/date-hover"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
@@ -255,7 +256,7 @@ export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
           {form.startDate && (
             <div className="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground">
               <span className="font-medium text-foreground">Preview: </span>
-              {computePeriodLabel(form.startDate, form.endDate || null)}
+              <PeriodHover startDate={form.startDate} endDate={form.endDate}>{computePeriodLabel(form.startDate, form.endDate || null)}</PeriodHover>
             </div>
           )}
         </CardContent>

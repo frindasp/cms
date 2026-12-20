@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useSearchParams } from "next/navigation";
 import { UserActivityTable } from "@/components/user-activity-table";
@@ -59,7 +60,7 @@ export default function UserDetailPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {new Date(user.createdAt).toLocaleDateString()}
+              <DateHover date={user.createdAt}>{new Date(user.createdAt).toLocaleDateString()}</DateHover>
             </div>
           </CardContent>
         </Card>

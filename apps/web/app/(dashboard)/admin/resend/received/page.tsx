@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "@/components/data-table";
@@ -49,7 +50,7 @@ export default function ReceivedEmailsPage() {
       accessorKey: "createdAt",
       header: t.resend.receivedAt,
       cell: ({ row }) => {
-        return new Date(row.getValue("createdAt")).toLocaleString();
+        return <DateHover date={row.getValue("createdAt")}>{new Date(row.getValue("createdAt")).toLocaleString()}</DateHover>;
       },
     },
   ];

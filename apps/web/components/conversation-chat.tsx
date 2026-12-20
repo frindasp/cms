@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useEffect, useState, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@workspace/ui/components/card";
@@ -571,7 +572,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
                 </p>
               </div>
               <span className="text-[10px] text-muted-foreground whitespace-nowrap ml-2 opacity-70">
-                {new Date(thread.lastMessageAt).toLocaleDateString([], { month: "short", day: "numeric" })}
+                <DateHover date={thread.lastMessageAt}>{new Date(thread.lastMessageAt).toLocaleDateString([], { month: "short", day: "numeric" })}</DateHover>
               </span>
             </div>
             <p className={cn("text-[11px] truncate mt-0.5", thread.unreadCount > 0 ? "text-primary font-bold" : "text-muted-foreground opacity-60")}>
@@ -881,7 +882,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
                         )}>
                           {(onlineUsers[selectedThread.email]?.isOnline ?? selectedThread.isOnline) 
                             ? "ONLINE" 
-                            : `LAST SEEN: ${new Date(onlineUsers[selectedThread.email]?.lastSeen || selectedThread.lastSeen || "").toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`}
+                            : `LAST SEEN: $<DateHover date={onlineUsers[selectedThread.email]?.lastSeen || selectedThread.lastSeen || ""}>{new Date(onlineUsers[selectedThread.email]?.lastSeen || selectedThread.lastSeen || "").toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</DateHover>`}
                         </span>
                       )}
                     </div>
@@ -1028,7 +1029,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
                          </span>
                          <span className="text-[9px]">•</span>
                          <span className="text-[9px]">
-                            {new Date(msg.createdAt).toLocaleString([], { hour: "2-digit", minute: "2-digit" })}
+                            <DateHover date={msg.createdAt}>{new Date(msg.createdAt).toLocaleString([], { hour: "2-digit", minute: "2-digit" })}</DateHover>
                          </span>
                          {isAdmin && (
                             <span className="flex items-center ml-1">

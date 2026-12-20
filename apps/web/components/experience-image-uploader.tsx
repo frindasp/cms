@@ -6,6 +6,7 @@ import { X, ImageIcon, Loader2, Upload, Link as LinkIcon, Star, StarOff } from "
 import { Button } from "@workspace/ui/components/button"
 import { Input } from "@workspace/ui/components/input"
 import { toast } from "sonner"
+import { useTranslation } from "@/components/language-provider"
 
 interface ExperienceImageItem {
   id: string
@@ -28,6 +29,7 @@ export function ExperienceImageUploader({
   images,
   onImagesChange,
 }: ExperienceImageUploaderProps) {
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
   const fileRef = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(false)
@@ -41,13 +43,13 @@ export function ExperienceImageUploader({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ imageId }),
       })
-      if (!res.ok) throw new Error("Delete failed")
+      if (!res.ok) throw new Error(t.uploader.deleteFailed)
       return res.json()
     },
     onSuccess: (_data, imageId) => {
       onImagesChange(images.filter((img) => img.id !== imageId))
       queryClient.invalidateQueries({ queryKey: ["experience", experienceId] })
-      toast.success("Image deleted")
+      toast.success(t.uploader.imageDeleted)
     },
   })
 
@@ -58,7 +60,7 @@ export function ExperienceImageUploader({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ imageId, isLogo }),
       })
-      if (!res.ok) throw new Error("Update failed")
+      if (!res.ok) throw new Error(t.uploader.updateFailed)
       return res.json()
     },
     onSuccess: (updatedImg) => {
@@ -66,7 +68,7 @@ export function ExperienceImageUploader({
         img.id === updatedImg.id ? updatedImg : (updatedImg.isLogo ? { ...img, isLogo: false } : img)
       ))
       queryClient.invalidateQueries({ queryKey: ["experience", experienceId] })
-      toast.success(updatedImg.isLogo ? "Set as logo" : "Removed as logo")
+      toast.success(updatedImg.isLogo ? t.uploader.setAsLogoSuccess : t.uploader.removedLogoSuccess)
     }
   })
 
@@ -92,15 +94,15 @@ export function ExperienceImageUploader({
           }),
         })
 
-        if (!res.ok) throw new Error("Upload failed")
+        if (!res.ok) throw new Error(t.uploader.uploadFailed)
         const img = await res.json()
         uploadedImages.push(img)
       }
       onImagesChange([...images, ...uploadedImages])
       queryClient.invalidateQueries({ queryKey: ["experience", experienceId] })
-      toast.success(`Successfully uploaded ${files.length} image(s)`)
+      toast.success(t.uploader.uploadedCount.replace("{count}", String(files.length)))
     } catch (err: any) {
-      toast.error(err.message || "Upload failed")
+      toast.error(err.message || t.uploader.uploadFailed)
     } finally {
       setUploading(false)
       if (fileRef.current) fileRef.current.value = ""
@@ -119,11 +121,11 @@ export function ExperienceImageUploader({
           source: "url"
         }),
       })
-      if (!res.ok) throw new Error("Failed to save URL")
+      if (!res.ok) throw new Error(t.uploader.saveUrlFailed)
       const img = await res.json()
       onImagesChange([...images, img])
       setUrlInput("")
-      toast.success("Image URL saved")
+      toast.success(t.uploader.urlSaved)
     } catch (err: any) {
       toast.error(err.message)
     } finally {
@@ -164,7 +166,7 @@ export function ExperienceImageUploader({
             <div key={img.id} className={`relative group rounded-xl overflow-hidden border aspect-square transition-all ${img.isLogo ? 'border-primary ring-2 ring-primary/20' : 'border-border'}`}>
               <img
                 src={img.url}
-                alt={img.caption ?? "Experience image"}
+                alt={img.caption ?? t.uploader.experienceImageAlt}
                 className="w-full h-full object-cover transition-transform group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
@@ -174,7 +176,7 @@ export function ExperienceImageUploader({
                     variant={img.isLogo ? "default" : "secondary"}
                     className="h-8 w-8 rounded-full"
                     onClick={() => patchMutation.mutate({ imageId: img.id, isLogo: !img.isLogo })}
-                    title={img.isLogo ? "Remove Logo" : "Set as Logo"}
+                    title={img.isLogo ? t.uploader.removeLogo : t.uploader.setAsLogo}
                   >
                     {img.isLogo ? <Star className="h-4 w-4 fill-current" /> : <StarOff className="h-4 w-4" />}
                   </Button>
@@ -184,7 +186,7 @@ export function ExperienceImageUploader({
                     className="h-8 w-8 rounded-full"
                     onClick={() => deleteMutation.mutate(img.id)}
                     disabled={deleteMutation.isPending}
-                    title="Delete image"
+                    title={t.uploader.deleteImage}
                   >
                     {deleteMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}
                   </Button>
@@ -219,7 +221,7 @@ export function ExperienceImageUploader({
           {uploading ? (
             <div className="flex flex-col items-center gap-3 text-muted-foreground">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
-              <p className="text-sm font-medium">Processing images...</p>
+              <p className="text-sm font-medium">{t.uploader.processingImages}</p>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-3 text-muted-foreground">
@@ -227,8 +229,8 @@ export function ExperienceImageUploader({
                 <Upload className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-foreground">Click to upload or drag & drop</p>
-                <p className="text-xs mt-1">PNG, JPG, WEBP · Supports copy-paste from clipboard</p>
+                <p className="text-sm font-semibold text-foreground">{t.uploader.clickOrDrag}</p>
+                <p className="text-xs mt-1">{t.uploader.formatsHint}</p>
               </div>
             </div>
           )}
@@ -238,7 +240,7 @@ export function ExperienceImageUploader({
           <div className="relative flex-1">
             <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Or paste image URL here..."
+              placeholder={t.uploader.pasteUrlPlaceholder}
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleUrlSubmit()}
@@ -250,7 +252,7 @@ export function ExperienceImageUploader({
             onClick={handleUrlSubmit}
             disabled={!urlInput.trim() || uploading}
           >
-            Add URL
+            {t.uploader.addUrl}
           </Button>
         </div>
       </div>
@@ -268,7 +270,7 @@ export function ExperienceImageUploader({
       />
 
       <p className="text-xs text-muted-foreground bg-muted/30 p-3 rounded-lg border border-border/50">
-        💡 <strong>Pro tip:</strong> You can copy an image from your computer and paste it (Ctrl+V) directly on this page to upload it instantly. The "isLogo" image will be prioritized for display.
+        💡 <strong>{t.uploader.proTipPrefix}</strong> {t.uploader.proTipBody}
       </p>
     </div>
   )

@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ColumnDef } from "@tanstack/react-table";
@@ -68,7 +69,7 @@ export default function MessagesPage() {
     {
       accessorKey: "createdAt",
       header: t.messages.created,
-      cell: ({ row }) => new Date(row.original.createdAt).toLocaleString(),
+      cell: ({ row }) => <DateHover date={row.original.createdAt}>{new Date(row.original.createdAt).toLocaleString()}</DateHover>,
     },
   ];
 

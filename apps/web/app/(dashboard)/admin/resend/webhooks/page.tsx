@@ -1,5 +1,6 @@
 "use client";
 
+import { DateHover } from "@/components/date-hover";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "@/components/data-table";
 import { ColumnDef } from "@tanstack/react-table";
@@ -81,7 +82,7 @@ export default function WebhooksPage() {
     {
       accessorKey: "created_at",
       header: t.resend.createdAt,
-      cell: ({ row }) => new Date(row.getValue("created_at")).toLocaleString(),
+      cell: ({ row }) => <DateHover date={row.getValue("created_at")}>{new Date(row.getValue("created_at")).toLocaleString()}</DateHover>,
     },
   ];
 
