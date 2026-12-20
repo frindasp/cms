@@ -8,6 +8,7 @@ import { Input } from "@workspace/ui/components/input";
 import { PasswordInput } from "@workspace/ui/components/password-input";
 import { Label } from "@workspace/ui/components/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@workspace/ui/components/card";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useTranslation } from "@/components/language-provider";
 
 function LoginForm() {
@@ -96,6 +97,9 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="flex min-h-svh items-center justify-center bg-muted/40 page-glow p-6">
+      <div className="fixed right-4 top-4">
+        <ThemeToggle />
+      </div>
       <Suspense fallback={<Card className="w-full max-w-md p-8 text-center text-sm text-muted-foreground">Loading...</Card>}>
         <LoginForm />
       </Suspense>

@@ -156,13 +156,18 @@ model TotpAuthenticator {
 }
 
 model About {
-  id        String   @id @default(cuid())
-  content   String   @db.LongText
-  email     String
-  location  String   @default("Jakarta, Indonesia")
-  updatedAt DateTime @updatedAt
-  createdAt DateTime @default(now())
-  isActive  Boolean  @default(true)
+  id                String   @id @default(cuid())
+  /// English bio.
+  content           String   @db.LongText
+  contentIndonesian String?  @db.LongText
+  /// URL of the PDF.
+  cvEnglish         String?  @db.VarChar(500)
+  cvIndonesian      String?  @db.VarChar(500)
+  email             String
+  location          String   @default("Jakarta, Indonesia")
+  updatedAt         DateTime @updatedAt
+  createdAt         DateTime @default(now())
+  isActive          Boolean  @default(true)
 }
 
 model Skill {

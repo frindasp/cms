@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
@@ -11,15 +9,13 @@ import { Separator } from "@workspace/ui/components/separator";
 import { DateHover } from "@/components/date-hover";
 import { useTranslation } from "@/components/language-provider";
 import { richText } from "@/components/rich-text-editor";
-import { splitLanguages } from "@/lib/bilingual";
-import { AboutDialog, type AboutItem } from "../about-dialog";
+import { byLanguage } from "@/lib/bilingual";
+import type { AboutItem } from "../about-form";
 import { CvViewer } from "../cv-viewer";
 
 export function AboutDetail({ item }: { item: AboutItem }) {
   const { lang, t } = useTranslation();
-  const router = useRouter();
-  const [isEditing, setIsEditing] = useState(false);
-  const content = splitLanguages(item.content);
+  const content = byLanguage(item);
   const date = (value: string) => (
     <DateHover date={value}>
       {/* The server runs in UTC, so without a fixed zone it would render another time than the browser. */}
@@ -44,9 +40,11 @@ export function AboutDetail({ item }: { item: AboutItem }) {
         <Badge variant={item.isActive ? "default" : "secondary"}>
           {item.isActive ? t.about.active : t.about.inactive}
         </Badge>
-        <Button variant="outline" size="sm" onClick={() => setIsEditing(true)}>
-          <Pencil className="mr-1.5 h-3.5 w-3.5" />
-          {t.common.edit}
+        <Button variant="outline" size="sm" asChild>
+          <Link href={`/admin/about/${item.id}/edit`}>
+            <Pencil className="mr-1.5 h-3.5 w-3.5" />
+            {t.common.edit}
+          </Link>
         </Button>
       </div>
 
@@ -90,10 +88,6 @@ export function AboutDetail({ item }: { item: AboutItem }) {
           </Card>
         ))}
       </div>
-
-      {isEditing && (
-        <AboutDialog item={item} onClose={() => setIsEditing(false)} onSaved={() => router.refresh()} />
-      )}
     </div>
   );
 }

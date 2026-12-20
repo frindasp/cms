@@ -1,6 +1,5 @@
 "use client";
 
-import ChatRoom from "@/components/chat-room";
 import ConversationChat from "@/components/conversation-chat";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import { useTranslation } from "@/components/language-provider";
@@ -22,7 +21,7 @@ export default function RealtimeLiveChat() {
         </div>
 
         <TabsContent value="chat" className="flex-1 min-h-0 animate-in fade-in slide-in-from-bottom-2 duration-300 m-0">
-          <ChatRoom />
+          <ConversationChat guests />
         </TabsContent>
 
         <TabsContent value="grouped" className="flex-1 min-h-0 animate-in fade-in slide-in-from-bottom-2 duration-300 m-0">

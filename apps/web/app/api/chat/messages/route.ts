@@ -43,7 +43,7 @@ export async function GET(request: Request) {
             UserImage: { select: { imageUrl: true } }
           } 
         },
-        conversation: { select: { title: true, userAlias: true, adminAlias: true } }
+        conversation: { select: { title: true, name: true, userAlias: true, adminAlias: true } }
       },
       orderBy: { createdAt: "asc" }
     });
@@ -88,7 +88,7 @@ export async function GET(request: Request) {
             senderName = formatAdminSender(msgUser?.role?.name, msgUser?.name, msgUser?.email || m.senderEmail);
           }
         } else {
-          senderName = m.conversation?.userAlias || msgUser?.name || "User";
+          senderName = m.conversation?.userAlias || msgUser?.name || m.conversation?.name || "User";
         }
         
         return {

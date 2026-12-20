@@ -26,7 +26,7 @@ import { useTranslation } from "@/components/language-provider";
 
 /** How rich text looks, in the editor and where it is shown. */
 export const richText =
-  "text-sm leading-relaxed [&_p]:my-2 [&_h2]:mt-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-3 [&_h3]:text-lg [&_h3]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_ul]:ml-5 [&_ul]:list-disc [&_ol]:ml-5 [&_ol]:list-decimal [&_hr]:my-4";
+  "text-sm leading-relaxed [&_p]:my-2 [&_h1]:text-2xl [&_h1]:font-bold [&_li_p]:my-0.5 [&_h2]:mt-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-3 [&_h3]:text-lg [&_h3]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_ul]:ml-5 [&_ul]:list-disc [&_ol]:ml-5 [&_ol]:list-decimal [&_hr]:my-4";
 
 interface RichTextEditorProps {
   /** HTML. A change from outside replaces the text, and undo brings the old text back. */

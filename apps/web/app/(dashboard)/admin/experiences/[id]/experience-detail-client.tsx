@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation"
 import { computePeriodLabel } from "@/lib/period-label"
 import { ExperienceImageUploader } from "@/components/experience-image-uploader"
 import { ExperiencePortfolios } from "@/components/experience-portfolios"
+import { CompanyLogo } from "@/components/company-logo"
 import { useTranslation } from "@/components/language-provider"
 import { Button } from "@workspace/ui/components/button"
 import { Badge } from "@workspace/ui/components/badge"
@@ -191,11 +192,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
         <Card>
           <CardContent className="pt-5">
             {coverImage ? (
-              <img
-                src={coverImage.url}
-                alt={exp.company}
-                className="w-full h-28 object-cover rounded-md border border-border"
-              />
+              <CompanyLogo image={coverImage} alt={exp.company} className="h-28" />
             ) : (
               <div className="w-full h-28 rounded-md border-2 border-dashed border-border flex items-center justify-center text-muted-foreground">
                 <ImageIcon className="w-6 h-6" />

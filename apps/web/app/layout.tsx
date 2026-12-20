@@ -3,7 +3,6 @@ import { Providers } from "@/components/providers"
 import { cn } from "@workspace/ui/lib/utils";
 
 import { Toaster } from "@workspace/ui/components/sonner";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function RootLayout({
   children,
@@ -27,7 +26,6 @@ export default function RootLayout({
       <body>
         <Providers>
           {children}
-          <ThemeToggle />
           <Toaster position="top-right" richColors closeButton />
         </Providers>
       </body>

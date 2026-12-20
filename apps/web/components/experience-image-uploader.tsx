@@ -167,7 +167,7 @@ export function ExperienceImageUploader({
               <img
                 src={img.url}
                 alt={img.caption ?? t.uploader.experienceImageAlt}
-                className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                className={`w-full h-full transition-transform group-hover:scale-105 ${img.isLogo ? "bg-white object-contain p-2" : "object-cover"}`}
               />
               <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
                 <div className="flex gap-2">

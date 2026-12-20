@@ -82,12 +82,10 @@ export function AppSidebar() {
 
   return (
     <Sidebar variant="sidebar" collapsible="icon">
-      <SidebarHeader className="border-b px-6 py-4">
-        <Link href="/admin" className="flex items-center gap-2 font-bold text-xl">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            CMS
-          </div>
-          <span className="group-data-[collapsible=icon]:hidden">Frindasp</span>
+      <SidebarHeader className="border-b px-6 py-4 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:px-0">
+        <Link href="/admin" aria-label="taufaniafrinda" className="flex items-center gap-2 font-bold text-xl">
+          <img src="/icon.svg" alt="" className="h-8 w-8 shrink-0" />
+          <span className="group-data-[collapsible=icon]:hidden">taufaniafrinda</span>
         </Link>
       </SidebarHeader>
       <SidebarContent>
