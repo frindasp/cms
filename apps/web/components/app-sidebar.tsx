@@ -72,8 +72,12 @@ export function AppSidebar() {
   const portfolioItems = [
     { title: t.sidebar.about, url: APP_ROUTES.ADMIN.ABOUT, icon: FileText },
     { title: t.sidebar.experiences, url: APP_ROUTES.ADMIN.EXPERIENCES, icon: Briefcase },
-    { title: t.sidebar.skills, url: APP_ROUTES.ADMIN.SKILLS, icon: Zap },
     { title: t.sidebar.portfolio, url: APP_ROUTES.ADMIN.PORTFOLIOS, icon: FolderOpen },
+  ];
+
+  const contentGroups = [
+    { label: t.sidebar.portfolioContent, items: portfolioItems },
+    { label: t.sidebar.supportingData, items: [{ title: t.sidebar.skills, url: APP_ROUTES.ADMIN.SKILLS, icon: Zap }] },
   ];
 
   return (
@@ -112,27 +116,29 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>{t.sidebar.portfolioContent}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {portfolioItems.map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname.startsWith(item.url)}
-                    tooltip={item.title}
-                  >
-                    <Link href={item.url}>
-                      <item.icon className="h-4 w-4" />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {contentGroups.map((group) => (
+          <SidebarGroup key={group.label}>
+            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map((item) => (
+                  <SidebarMenuItem key={item.url}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={pathname.startsWith(item.url)}
+                      tooltip={item.title}
+                    >
+                      <Link href={item.url}>
+                        <item.icon className="h-4 w-4" />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
         <SidebarGroup>
           <SidebarGroupLabel>{t.sidebar.databaseManagement}</SidebarGroupLabel>
           <SidebarGroupContent>
