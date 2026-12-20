@@ -77,15 +77,34 @@ type UserDetail = {
 };
 
 interface ConversationChatProps {
-  defaultTab?: ThreadSource;
+  /** Shows only anonymous visitors. Otherwise they are left out. */
+  guests?: boolean;
 }
 
-export default function ConversationChat({ defaultTab = "message" }: ConversationChatProps) {
+/** The portfolio stores an anonymous visitor under `anonymous-<id>@guest.com` until they sign in. */
+const isGuest = (email: string) => /^anonymous-.+@guest\.com$/.test(email);
+
+interface SessionUserWithRole {
+  id?: string;
+  role?: string;
+}
+
+interface ConversationUpdatedEvent {
+  conversationId: string;
+  lastMessage: {
+    senderId: string;
+    content: string;
+    createdAt?: string;
+  };
+}
+
+export default function ConversationChat({ guests = false }: ConversationChatProps) {
   const { t } = useTranslation();
   const { data: session, status } = useSession();
+  const sessionUser = session?.user as SessionUserWithRole | undefined;
   const [messageThreads, setMessageThreads] = useState<Thread[]>([]);
   const [selectedThread, setSelectedThread] = useState<Thread | null>(null);
-  const [activeTab, setActiveTab] = useState<ThreadSource>(defaultTab === "new-chat" ? "new-chat" : "message");
+  const [activeTab, setActiveTab] = useState<ThreadSource>("message");
   const [filterTab, setFilterTab] = useState("all");
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -125,7 +144,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
 
     const notificationChannel = pusherClient.subscribe("admin-notifications");
     
-    const handleUpdate = (data: any) => {
+    const handleUpdate = (data: ConversationUpdatedEvent) => {
       const updateList = (prev: Thread[]) => {
         const idx = prev.findIndex(t => t.id === data.conversationId);
         if (idx === -1) {
@@ -157,6 +176,8 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
     };
 
     notificationChannel.bind("conversation-updated", handleUpdate);
+    // A visitor signed in, so their chat is no longer anonymous.
+    notificationChannel.bind("conversation-moved", fetchThreads);
 
     const statusChannel = pusherClient.subscribe("user-status");
     statusChannel.bind("status-changed", (data: { userId: string; email: string; isOnline: boolean; lastSeen: string }) => {
@@ -236,7 +257,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
       if (res.ok) {
         const json = await res.json();
         const grouped = json.data ?? {};
-        const nextMessageThreads: Thread[] = grouped.messageThreads ?? [];
+        const nextMessageThreads = ((grouped.messageThreads ?? []) as Thread[]).filter((thread) => isGuest(thread.email) === guests);
 
         setMessageThreads(nextMessageThreads);
 
@@ -288,7 +309,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
       markAsRead(identifier);
       
       // Mark as delivered if we are the recipient
-      if (message.senderId !== (session?.user as any)?.id) {
+      if (message.senderId !== sessionUser?.id) {
         fetch("/api/chat/messages/status", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -298,7 +319,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
     });
 
     channel.bind("user-typing", (data: { userId: string; userName: string; conversationId: string }) => {
-      if (data.userId === (session?.user as any)?.id) return;
+      if (data.userId === sessionUser?.id) return;
       setTypingUsers(prev => {
         const current = prev[data.conversationId] || [];
         if (current.includes(data.userName)) return prev;
@@ -529,7 +550,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
         <button
           onClick={() => {
             setSelectedThread(thread);
-            setActiveTab(thread.source as any);
+            setActiveTab(thread.source);
             setIsEditingTitle(false);
             setNewTitle(thread.title || "");
             setIsEditingAlias(false);
@@ -694,7 +715,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
                     {totalUnread} {t.chat.newBadge}
                  </span>
                )}
-               <Button
+               {!guests && <Button
                   variant="ghost"
                   size="icon"
                   className={cn("h-8 w-8 rounded-full", activeTab === "new-chat" && "bg-primary text-primary-foreground")}
@@ -704,7 +725,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
                   }}
                >
                   <UserPlus className="h-4 w-4" />
-               </Button>
+               </Button>}
             </div>
           </div>
           {/* Search */}
@@ -854,11 +875,11 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
                           </Button>
                       </div>
                   ) : (
-                    <div className="flex items-center gap-2 group cursor-pointer" onClick={() => (session?.user as any)?.role === "ADMIN" && setIsEditingTitle(true)}>
+                    <div className="flex items-center gap-2 group cursor-pointer" onClick={() => sessionUser?.role === "ADMIN" && setIsEditingTitle(true)}>
                         <CardTitle className="text-base font-extrabold truncate text-foreground/90">
                             {selectedThread.title || t.chat.untitled}
                         </CardTitle>
-                        { (session?.user as any)?.role === "ADMIN" && <Edit2 className="h-3 w-3 opacity-0 group-hover:opacity-40 transition-opacity" />}
+                        { sessionUser?.role === "ADMIN" && <Edit2 className="h-3 w-3 opacity-0 group-hover:opacity-40 transition-opacity" />}
                         {selectedThread.userState?.isPinned && <Pin className="h-3 w-3 text-primary rotate-45 opacity-60" />}
                         {selectedThread.userState?.isFavorite && <Star className="h-3 w-3 fill-amber-400 text-amber-400 opacity-80" />}
                     </div>
@@ -874,7 +895,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
                       }} className="opacity-20 hover:opacity-100 p-0.5">
                         <UserCircle className="h-3 w-3" />
                       </button>
-                      {(onlineUsers[selectedThread.email] || selectedThread.isOnline !== undefined) && (
+                      {(onlineUsers[selectedThread.email] || selectedThread.lastSeen) && (
                         <span className={cn(
                           "text-[9px] font-bold px-1.5 py-0.5 rounded-full ml-1",
                           (onlineUsers[selectedThread.email]?.isOnline ?? selectedThread.isOnline) ? "bg-green-100 text-green-600 animate-pulse" : "bg-gray-100 text-gray-500"
@@ -982,7 +1003,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
               ) : (
                 messages.map((msg, idx) => {
                   const isAdmin = msg.senderRole === "admin";
-                  const isMe = isAdmin && session?.user && (msg.senderId === (session.user as any).id);
+                  const isMe = isAdmin && !!sessionUser && (msg.senderId === sessionUser.id);
                   
                   return (
                     <div

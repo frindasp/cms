@@ -1,8 +1,19 @@
 import NextAuth from "next-auth"
-import type { NextAuthConfig } from "next-auth"
+import type { NextAuthConfig, Session, User } from "next-auth"
+import type { NextRequest } from "next/server"
 import Credentials from "next-auth/providers/credentials"
 import { prisma } from "@workspace/database"
 import * as bcrypt from "bcryptjs"
+
+type AuthUserWithRole = User & { role?: string }
+type AuthToken = {
+  id?: string
+  sub?: string
+  role?: string
+  picture?: string | null
+  [key: string]: unknown
+}
+type RouteHandler = (req: NextRequest) => Promise<Response>
 
 export const authConfig = {
   providers: [
@@ -46,9 +57,9 @@ export const authConfig = {
     }),
   ],
   callbacks: {
-    authorized({ auth, request: { nextUrl } }: any) {
+    authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user
-      const userRole = (auth?.user as any)?.role?.toUpperCase?.()
+      const userRole = (auth?.user as AuthUserWithRole | undefined)?.role?.toUpperCase()
       const isAdmin = userRole === "ADMIN"
       const isOnAdmin = nextUrl.pathname.startsWith("/admin")
 
@@ -58,20 +69,23 @@ export const authConfig = {
       }
       return true
     },
-    async jwt({ token, user }: any) {
+    async jwt({ token, user }) {
       if (user) {
-        token.id = (user as any).id
-        token.role = (user as any).role
-        token.picture = (user as any).image
+        const authUser = user as AuthUserWithRole
+        token.id = authUser.id
+        token.role = authUser.role
+        token.picture = authUser.image
       }
       return token
     },
-    async session({ session, token }: any) {
+    async session({ session, token }) {
+      const authToken = token as AuthToken
       if (session.user) {
-        ;(session.user as any).id = token.id || token.sub
-        ;(session.user as any).role = token.role
-        if (token.picture) {
-          session.user.image = token.picture
+        const sessionUser = session.user as AuthUserWithRole
+        sessionUser.id = authToken.id || authToken.sub
+        sessionUser.role = authToken.role
+        if (authToken.picture) {
+          session.user.image = authToken.picture
         }
       }
       return session
@@ -83,4 +97,11 @@ export const authConfig = {
   secret: process.env.AUTH_SECRET,
 } satisfies NextAuthConfig
 
-export const { handlers, auth, signIn, signOut } = NextAuth(authConfig) as any
+const nextAuth = NextAuth(authConfig)
+export const handlers = nextAuth.handlers as unknown as {
+  GET: RouteHandler
+  POST: RouteHandler
+}
+export const auth = nextAuth.auth as unknown as () => Promise<(Session & { user?: AuthUserWithRole }) | null>
+export const signIn = nextAuth.signIn
+export const signOut = nextAuth.signOut

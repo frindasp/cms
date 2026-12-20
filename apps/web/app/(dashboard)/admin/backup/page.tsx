@@ -31,6 +31,14 @@ import {
   AlertDialogTitle,
 } from "@workspace/ui/components/alert-dialog";
 
+interface BackupConfigItem {
+  id: string;
+  name: string;
+  databaseType: string;
+  host: string;
+  databaseName: string;
+}
+
 export default function BackupListPage() {
   const router = useRouter();
   const { t } = useTranslation();
@@ -39,7 +47,7 @@ export default function BackupListPage() {
   const queryClient = useQueryClient();
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading } = useQuery<{ data: BackupConfigItem[]; total: number }>({
     queryKey: ["backup-configs", page],
     queryFn: async () => {
       const res = await fetch(`${API_ROUTES.BACKUP}?page=${page}&limit=10`);
@@ -60,14 +68,14 @@ export default function BackupListPage() {
       toast.success("Configuration deleted successfully");
       setDeleteId(null);
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast.error("Delete failed", { description: error.message });
       setDeleteId(null);
     },
   });
 
   const testMutation = useMutation({
-    mutationFn: async (config: any) => {
+    mutationFn: async (config: BackupConfigItem) => {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 20000);
 
@@ -82,8 +90,8 @@ export default function BackupListPage() {
         // The API doesn't return data.success, it just returns a 200 plain object or 400 { error }
         if (!res.ok) throw new Error(data.error || "Connection failed");
         return { response: data, config };
-      } catch (err: any) {
-        if (err.name === 'AbortError') {
+      } catch (err: unknown) {
+        if (err instanceof Error && err.name === 'AbortError') {
           throw new Error("Connection testing timed out after 20 seconds.");
         }
         throw err;
@@ -94,14 +102,14 @@ export default function BackupListPage() {
         description: data.response?.message || "Connection test successful." 
       });
     },
-    onError: (error: any, config: any) => {
+    onError: (error: Error, config: BackupConfigItem) => {
       toast.error(`Failed connecting to ${config.databaseName} (${config.databaseType})`, { 
         description: error.message 
       });
     },
   });
 
-  const columns: ColumnDef<any>[] = [
+  const columns: ColumnDef<BackupConfigItem>[] = [
     {
       id: "actions",
       cell: ({ row }) => {
