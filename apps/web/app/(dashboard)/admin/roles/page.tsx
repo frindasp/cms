@@ -137,7 +137,7 @@ export default function RolesPage() {
                 }}
               >
                 <Trash className="mr-2 h-4 w-4" />
-                Delete
+                {t.common.delete}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -146,7 +146,7 @@ export default function RolesPage() {
     },
     {
       accessorKey: "name",
-      header: "Role",
+      header: t.roles.name,
     },
   ];
 
@@ -187,7 +187,7 @@ export default function RolesPage() {
                 onChange={(e) => setNewName(e.target.value)}
               />
               <Button type="submit" disabled={createMutation.isPending || !newName.trim()} className="w-full">
-                {createMutation.isPending ? "Saving..." : "Create Role"}
+                {createMutation.isPending ? t.common.saving : t.roles.createRole}
               </Button>
             </form>
           </DialogContent>
@@ -207,7 +207,7 @@ export default function RolesPage() {
       <Dialog open={!!editingRole} onOpenChange={(open) => !open && setEditingRole(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit Role</DialogTitle>
+            <DialogTitle>{t.roles.editRole}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-4"
@@ -224,7 +224,7 @@ export default function RolesPage() {
               className="w-full"
               disabled={updateMutation.isPending || !editingName.trim()}
             >
-              {updateMutation.isPending ? "Saving..." : "Update Role"}
+              {updateMutation.isPending ? t.common.saving : t.roles.updateRole}
             </Button>
           </form>
         </DialogContent>

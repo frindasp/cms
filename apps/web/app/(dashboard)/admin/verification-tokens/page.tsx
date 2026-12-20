@@ -79,7 +79,7 @@ export default function VerificationTokensPage() {
                 }}
               >
                 <Trash className="mr-2 h-4 w-4" />
-                Delete
+                {t.common.delete}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -88,11 +88,11 @@ export default function VerificationTokensPage() {
     },
     {
       accessorKey: "email",
-      header: "Email",
+      header: t.verificationTokens.email,
     },
     {
       accessorKey: "token",
-      header: "Verification Code",
+      header: t.verificationTokens.token,
       cell: ({ row }) => (
         <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono tracking-wider">
           {row.getValue("token")}
@@ -101,7 +101,7 @@ export default function VerificationTokensPage() {
     },
     {
       accessorKey: "expires",
-      header: "Expires At",
+      header: t.verificationTokens.expires,
       cell: ({ row }) => {
         const expires = new Date(row.getValue("expires"));
         const isExpired = expires < new Date();
@@ -110,7 +110,7 @@ export default function VerificationTokensPage() {
             <DateHover date={expires}>{expires.toLocaleString()}</DateHover>
             {isExpired && (
               <Badge variant="destructive" className="w-fit text-[10px] h-4">
-                Expired
+                {t.verificationTokens.expired}
               </Badge>
             )}
           </div>
@@ -119,7 +119,7 @@ export default function VerificationTokensPage() {
     },
     {
       accessorKey: "createdAt",
-      header: "Created",
+      header: t.verificationTokens.createdAt,
       cell: ({ row }) => <DateHover date={row.getValue("createdAt")}>{new Date(row.getValue("createdAt")).toLocaleString()}</DateHover>,
     },
   ];

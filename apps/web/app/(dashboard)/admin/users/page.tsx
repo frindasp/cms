@@ -139,7 +139,7 @@ export default function UsersPage() {
                 }}
               >
                 <Trash className="mr-2 h-4 w-4" />
-                Delete
+                {t.common.delete}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -148,7 +148,7 @@ export default function UsersPage() {
     },
     {
       accessorKey: "name",
-      header: "Name",
+      header: t.users.name,
       cell: ({ row }) => {
         const user = row.original;
         return (
@@ -172,11 +172,11 @@ export default function UsersPage() {
     },
     {
       accessorKey: "email",
-      header: "Email",
+      header: t.users.email,
     },
     {
       accessorKey: "role",
-      header: "Role",
+      header: t.users.role,
       cell: ({ row }) => {
         const role = row.original.role;
         return <Badge variant="outline">{role.name}</Badge>;
@@ -184,7 +184,7 @@ export default function UsersPage() {
     },
     {
       accessorKey: "createdAt",
-      header: "Joined",
+      header: t.users.joined,
       cell: ({ row }) => <DateHover date={row.getValue("createdAt")}>{new Date(row.getValue("createdAt")).toLocaleDateString()}</DateHover>,
     },
   ];
@@ -230,7 +230,7 @@ export default function UsersPage() {
       <Dialog open={!!editingUser} onOpenChange={(open) => !open && setEditingUser(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit User</DialogTitle>
+            <DialogTitle>{t.users.editUser}</DialogTitle>
           </DialogHeader>
           {editingUser && (
             <UserForm

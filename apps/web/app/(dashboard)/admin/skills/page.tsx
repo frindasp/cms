@@ -128,7 +128,7 @@ export default function SkillsPage() {
     },
     {
       accessorKey: "name",
-      header: "Skill",
+      header: t.skills.name,
       cell: ({ row }) => (
         <span className="flex items-center gap-2 font-medium">
           <Zap className="w-3.5 h-3.5 text-primary opacity-70" />
@@ -138,7 +138,7 @@ export default function SkillsPage() {
     },
     {
       accessorKey: "createdAt",
-      header: "Added",
+      header: t.skills.added,
       cell: ({ row }) =>
         <DateHover date={row.original.createdAt}>{new Date(row.original.createdAt).toLocaleDateString("id-ID", {
           day: "numeric",
@@ -177,12 +177,12 @@ export default function SkillsPage() {
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="h-4 w-4" />
-              Add Skill
+              {t.skills.addSkill}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add New Skill</DialogTitle>
+              <DialogTitle>{t.skills.addSkill}</DialogTitle>
             </DialogHeader>
             <form
               className="space-y-4"
@@ -210,7 +210,7 @@ export default function SkillsPage() {
                 disabled={createMutation.isPending || !newName.trim()}
                 className="w-full"
               >
-                {createMutation.isPending ? "Saving..." : "Create Skill"}
+                {createMutation.isPending ? t.common.saving : t.skills.createSkillBtn}
               </Button>
             </form>
           </DialogContent>
@@ -240,7 +240,7 @@ export default function SkillsPage() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Rename Skill</DialogTitle>
+            <DialogTitle>{t.skills.editSkill}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-4"
