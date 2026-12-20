@@ -13,7 +13,7 @@ export class ApiResponse {
     return this.error("Unauthorized", 401);
   }
 
-  static internalError(error?: any) {
+  static internalError(error?: unknown) {
     if (error) console.error("Internal Server Error:", error);
     return this.error("Internal Server Error", 500);
   }

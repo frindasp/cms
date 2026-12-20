@@ -29,7 +29,7 @@ export const pusherServer = hasServerPusherConfig
         console.warn(
           "Pusher config is missing. Skipping trigger; set PUSHER_APP_ID, NEXT_PUBLIC_PUSHER_KEY, PUSHER_SECRET, and NEXT_PUBLIC_PUSHER_CLUSTER."
         );
-        return {} as any;
+        return {};
       },
     } as unknown as Pusher);
 

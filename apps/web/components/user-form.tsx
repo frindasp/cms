@@ -38,9 +38,21 @@ const userSchema = z.object({
 
 type UserFormValues = z.infer<typeof userSchema>;
 
+interface RoleOption {
+  id: string;
+  name: string;
+}
+
+interface UserInitialData {
+  name?: string | null;
+  email?: string | null;
+  roleId?: string | null;
+  UserImage?: { imageUrl?: string | null } | null;
+}
+
 interface UserFormProps {
-  initialData?: any;
-  onSubmit: (values: UserFormValues) => void;
+  initialData?: UserInitialData;
+  onSubmit: (values: UserFormValues) => void | Promise<unknown>;
   isLoading?: boolean;
 }
 
@@ -54,7 +66,7 @@ export function UserForm({ initialData, onSubmit, isLoading }: UserFormProps) {
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement>(null);
 
-  const { data: roles } = useQuery({
+  const { data: roles } = useQuery<RoleOption[]>({
     queryKey: ["roles"],
     queryFn: async () => {
       const res = await fetch("/api/roles");
@@ -101,8 +113,8 @@ export function UserForm({ initialData, onSubmit, isLoading }: UserFormProps) {
       setAvatarPreview(data.url);
       form.setValue("avatarUrl", data.url);
       toast.success("Avatar image uploaded");
-    } catch (err: any) {
-      toast.error(err.message || "Failed to upload avatar");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to upload avatar");
     } finally {
       setUploadingAvatar(false);
     }
@@ -120,10 +132,11 @@ export function UserForm({ initialData, onSubmit, isLoading }: UserFormProps) {
             toast.success(initialData ? "User updated successfully" : "User created successfully", {
               description: initialData ? `${values.name}'s profile has been updated.` : `${values.name} has been added to the system.`,
             });
-          } catch (err: any) {
-            setError(err.message || "Something went wrong. Please try again.");
+          } catch (err: unknown) {
+            const message = err instanceof Error ? err.message : "";
+            setError(message || "Something went wrong. Please try again.");
             toast.error("Operation failed", {
-              description: err.message || "An unexpected error occurred.",
+              description: message || "An unexpected error occurred.",
             });
           }
         })} 
@@ -252,7 +265,7 @@ export function UserForm({ initialData, onSubmit, isLoading }: UserFormProps) {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {roles?.map((role: any) => (
+                  {roles?.map((role) => (
                     <SelectItem key={role.id} value={role.id}>
                       {role.name}
                     </SelectItem>

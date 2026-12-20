@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@workspace/ui/components/button";
@@ -86,8 +86,19 @@ const backupSchema = z.object({
 export type BackupFormValues = z.infer<typeof backupSchema>;
 export type BackupSubmitValues = Omit<BackupFormValues, "options"> & { options?: unknown };
 
+interface BackupInitialData {
+  name?: string | null;
+  databaseType?: "TIDB" | "SUPABASE" | null;
+  host?: string | null;
+  port?: number | null;
+  databaseName?: string | null;
+  username?: string | null;
+  password?: string | null;
+  options?: unknown;
+}
+
 interface BackupFormProps {
-  initialData?: any;
+  initialData?: BackupInitialData;
   onSubmit: (values: BackupSubmitValues) => Promise<void>;
   isLoading?: boolean;
 }
@@ -98,7 +109,7 @@ export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps
   const [success, setSuccess] = useState<boolean>(false);
 
   const form = useForm<BackupFormValues>({
-    resolver: zodResolver(backupSchema) as any,
+    resolver: zodResolver(backupSchema) as unknown as Resolver<BackupFormValues>,
     defaultValues: {
       name: initialData?.name || "",
       databaseType: initialData?.databaseType || "TIDB",
@@ -151,16 +162,16 @@ export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps
           id: toastId,
           description: `Successfully connected to ${values.databaseType} server.`,
         });
-      } catch (err: any) {
-        if (err.name === 'AbortError') {
+      } catch (err: unknown) {
+        if (err instanceof Error && err.name === 'AbortError') {
           throw new Error("Connection testing timed out after 20 seconds.");
         }
         throw err;
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       toast.error("Connection test failed", {
         id: toastId,
-        description: err.message,
+        description: err instanceof Error ? err.message : String(err),
       });
     } finally {
       setIsTesting(false);
@@ -172,9 +183,10 @@ export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps
 
   // Update default port based on type
   const handleTypeChange = (type: string) => {
-    form.setValue("databaseType", type as any);
-    if (type === "TIDB") form.setValue("port", 3306);
-    if (type === "SUPABASE") form.setValue("port", 5432);
+    if (type === "TIDB" || type === "SUPABASE") {
+      form.setValue("databaseType", type);
+      form.setValue("port", type === "TIDB" ? 3306 : 5432);
+    }
   };
 
   return (
@@ -199,10 +211,11 @@ export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps
             toast.success(initialData ? "Configuration updated" : "Configuration created", {
               description: `Database ${values.name} has been ${initialData ? "updated" : "saved"}.`,
             });
-          } catch (err: any) {
-            setError(err.message || "Something went wrong. Please try again.");
+          } catch (err: unknown) {
+            const message = err instanceof Error ? err.message : "";
+            setError(message || "Something went wrong. Please try again.");
             toast.error("Operation failed", {
-              description: err.message || "An unexpected error occurred.",
+              description: message || "An unexpected error occurred.",
             });
           }
         })} 

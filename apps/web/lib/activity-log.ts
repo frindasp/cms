@@ -27,7 +27,7 @@ export async function logActivity({
   userId?: string;
   action: ActivityAction | string;
   description?: string;
-  metadata?: any;
+  metadata?: unknown;
   route?: string;
   method?: string;
 }) {
