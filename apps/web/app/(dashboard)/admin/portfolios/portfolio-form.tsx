@@ -85,6 +85,7 @@ async function fetchExperiences(): Promise<ExperienceOption[]> {
 }
 
 export function PortfolioForm({ mode, initial }: PortfolioFormProps) {
+  const { t } = useTranslation()
   const router = useRouter()
   const queryClient = useQueryClient()
   const [form, setForm] = useState<PortfolioFormData>({
@@ -167,7 +168,7 @@ export function PortfolioForm({ mode, initial }: PortfolioFormProps) {
         </Button>
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            {mode === "new" ? useTranslation().t.portfolios.add : useTranslation().t.common.edit}
+            {mode === "new" ? t.portfolios.add : t.common.edit}
           </h1>
           <p className="text-muted-foreground mt-0.5 text-sm">
             {mode === "new" ? "Buat item portfolio baru." : "Perbarui data portfolio."}
@@ -187,7 +188,7 @@ export function PortfolioForm({ mode, initial }: PortfolioFormProps) {
         <div className="md:col-span-2 space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base font-semibold">Informasi Utama</CardTitle>
+              <CardTitle className="text-base font-semibold">{t.portfolios.mainInfo}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -220,7 +221,7 @@ export function PortfolioForm({ mode, initial }: PortfolioFormProps) {
             <CardHeader>
               <CardTitle className="text-base font-semibold flex items-center gap-2">
                 <ImageIcon className="w-4 h-4" />
-                Portfolio Images
+                {t.portfolios.portfolioImages}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -237,7 +238,7 @@ export function PortfolioForm({ mode, initial }: PortfolioFormProps) {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base font-semibold">Settings & Relations</CardTitle>
+              <CardTitle className="text-base font-semibold">{t.portfolios.settingsRelations}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="space-y-2">
@@ -341,7 +342,7 @@ export function PortfolioForm({ mode, initial }: PortfolioFormProps) {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base font-semibold">Tags / Kategori</CardTitle>
+              <CardTitle className="text-base font-semibold">{t.portfolios.tagsCategory}</CardTitle>
             </CardHeader>
             <CardContent>
               <TagInput
@@ -357,12 +358,12 @@ export function PortfolioForm({ mode, initial }: PortfolioFormProps) {
               {saving ? (
                 <>
                   <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                  {useTranslation().t.common.saving}
+                  {t.common.saving}
                 </>
               ) : (
                 <>
                   <Save className="w-5 h-5 mr-2" />
-                  {useTranslation().t.about.saveChanges}
+                  {t.about.saveChanges}
                 </>
               )}
             </Button>

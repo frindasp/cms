@@ -268,18 +268,18 @@ export default function PortfoliosAdminPage() {
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Delete Portfolio Item?</AlertDialogTitle>
+                          <AlertDialogTitle>{t.portfolios.deleteTitle}</AlertDialogTitle>
                           <AlertDialogDescription>
-                            Hapus <strong>{item.title}</strong> dari portfolio? Tidak bisa dibatalkan.
+                            {t.portfolios.deleteDesc.replace("{title}", item.title)}
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                          <AlertDialogCancel>Batal</AlertDialogCancel>
+                          <AlertDialogCancel>{t.common.cancel}</AlertDialogCancel>
                           <AlertDialogAction
                             onClick={() => deletePortfolio(item.id)}
                             className="bg-destructive hover:bg-destructive/90"
                           >
-                            Hapus
+                            {t.common.delete}
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>

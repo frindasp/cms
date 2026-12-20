@@ -31,6 +31,7 @@ import {
 } from "lucide-react"
 import { Separator } from "@workspace/ui/components/separator"
 import { computePeriodLabel } from "@/lib/period-label"
+import { CompanyLogo } from "@/components/company-logo"
 import { useTranslation } from "@/components/language-provider"
 
 interface Skill {
@@ -41,6 +42,7 @@ interface Skill {
 interface ExperienceImage {
   id: string
   url: string
+  isLogo: boolean
 }
 
 interface Experience {
@@ -138,12 +140,8 @@ export default function ExperiencesAdminPage() {
                   <GripVertical className="w-4 h-4 text-muted-foreground mt-1 shrink-0 cursor-grab" />
 
                   {exp.images[0] && (
-                    <Link href={`/admin/experiences/${exp.id}`}>
-                      <img
-                        src={exp.images[0].url}
-                        alt={exp.company}
-                        className="w-12 h-12 rounded object-cover border border-border shrink-0 hover:opacity-80 transition-opacity"
-                      />
+                    <Link href={`/admin/experiences/${exp.id}`} className="shrink-0">
+                      <CompanyLogo image={exp.images[0]} alt={exp.company} className="h-12" />
                     </Link>
                   )}
 
@@ -233,20 +231,18 @@ export default function ExperiencesAdminPage() {
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Delete Experience?</AlertDialogTitle>
+                          <AlertDialogTitle>{t.experiences.deleteTitle}</AlertDialogTitle>
                           <AlertDialogDescription>
-                            This will permanently delete{" "}
-                            <strong>{exp.role}</strong> at <strong>{exp.company}</strong>.
-                            This action cannot be undone.
+                            {t.experiences.deleteDesc.replace("{role}", exp.role).replace("{company}", exp.company)}
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogCancel>{t.common.cancel}</AlertDialogCancel>
                           <AlertDialogAction
                             onClick={() => deleteExperience(exp.id)}
                             className="bg-destructive hover:bg-destructive/90"
                           >
-                            Delete
+                            {t.common.delete}
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>

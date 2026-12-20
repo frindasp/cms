@@ -164,7 +164,7 @@ export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
       {/* Basic Info */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Basic Information</CardTitle>
+          <CardTitle className="text-base">{t.experiences.basicInfo}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
@@ -230,7 +230,7 @@ export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
       {/* Period */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Period</CardTitle>
+          <CardTitle className="text-base">{t.experiences.period}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
@@ -312,7 +312,7 @@ export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
       {/* Skills */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Skills</CardTitle>
+          <CardTitle className="text-base">{t.experiences.skills}</CardTitle>
         </CardHeader>
         <CardContent>
           <SkillCombobox
@@ -325,7 +325,7 @@ export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
       {/* Description */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Description Bullets</CardTitle>
+          <CardTitle className="text-base">{t.experiences.descriptionBullets}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="space-y-2">
