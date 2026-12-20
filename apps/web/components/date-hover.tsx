@@ -17,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@works
 import { useTranslation } from "@/components/language-provider"
 
 const tint =
-  "bg-transparent p-0 [&_[data-range-middle=true]]:bg-glow/15 [&_[data-selected-single=true]]:bg-glow [&_[data-selected-single=true]]:text-glow-foreground [&_[data-range-start=true]]:bg-glow [&_[data-range-start=true]]:text-glow-foreground [&_[data-range-end=true]]:bg-glow [&_[data-range-end=true]]:text-glow-foreground [&_td]:after:hidden [&_td[data-selected=true]]:bg-transparent"
+  "bg-transparent p-0 [&_button]:!border-0 [&_button]:!shadow-none [&_[data-range-middle=true]]:bg-glow/15 [&_[data-selected-single=true]]:bg-glow [&_[data-selected-single=true]]:text-glow-foreground [&_[data-range-start=true]]:bg-glow [&_[data-range-start=true]]:text-glow-foreground [&_[data-range-end=true]]:bg-glow [&_[data-range-end=true]]:text-glow-foreground [&_td]:after:hidden [&_td[data-selected=true]]:bg-transparent"
 
 interface CalendarTooltipProps {
   from: Date
@@ -39,16 +39,18 @@ function CalendarTooltip({ from, to, title, detail, children }: CalendarTooltipP
 
   return (
     <TooltipProvider delayDuration={150}>
-      <Tooltip>
+      <Tooltip disableHoverableContent>
         <TooltipTrigger asChild>
           <span className="cursor-help decoration-dotted underline-offset-4 hover:underline">{children}</span>
         </TooltipTrigger>
-        {/* Radix repeats the content for screen readers; the label replaces that copy of the calendar. */}
+        {/* Beside the text, where it can shift up or down to stay on a short screen.
+            Radix repeats the content for screen readers; the label replaces that copy of the calendar. */}
         <TooltipContent
           aria-label={`${title}, ${detail}`}
+          side="right"
           sideOffset={8}
           collisionPadding={12}
-          className="z-[10000] block max-w-none overflow-hidden rounded-2xl border bg-popover p-0 text-popover-foreground shadow-2xl [&>span>svg]:hidden"
+          className="z-[10000] block max-w-none overflow-hidden rounded-2xl border bg-popover p-0 text-popover-foreground shadow-2xl [&>span:has(svg)]:hidden"
         >
           <div className="border-b bg-[radial-gradient(90%_100%_at_50%_0,color-mix(in_oklab,var(--glow)_22%,transparent),transparent)] px-4 py-3 text-center">
             <p className="text-sm font-semibold">{title}</p>
