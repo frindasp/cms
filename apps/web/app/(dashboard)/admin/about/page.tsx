@@ -2,6 +2,8 @@
 
 import { DateHover } from "@/components/date-hover";
 import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Search,
@@ -15,10 +17,8 @@ import {
 import { toast } from "sonner";
 import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
-import { Label } from "@workspace/ui/components/label";
 import { Switch } from "@workspace/ui/components/switch";
 import { Badge } from "@workspace/ui/components/badge";
-import { Textarea } from "@workspace/ui/components/textarea";
 import {
   Table,
   TableBody,
@@ -28,44 +28,25 @@ import {
   TableRow,
 } from "@workspace/ui/components/table";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@workspace/ui/components/dialog";
-import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@workspace/ui/components/tooltip";
 import { useTranslation } from "@/components/language-provider";
-
-interface AboutItem {
-  id: string;
-  email: string;
-  location: string;
-  content: string;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
+import { splitLanguages } from "@/lib/bilingual";
+import { AboutDialog, type AboutItem } from "./about-dialog";
 
 export default function AdminAboutPage() {
-  const { t } = useTranslation();
+  const { lang, t } = useTranslation();
+  const router = useRouter();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<"updatedAt" | "createdAt">("updatedAt");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [editingItem, setEditingItem] = useState<AboutItem | null>(null);
-  const [email, setEmail] = useState("");
-  const [location, setLocation] = useState("Jakarta, Indonesia");
-  const [content, setContent] = useState("");
-  const [isActive, setIsActive] = useState(true);
+  /** `null` is closed, `{}` adds a new entry. */
+  const [dialog, setDialog] = useState<{ item?: AboutItem } | null>(null);
 
   const { data: items = [], isLoading } = useQuery<AboutItem[]>({
     queryKey: ["about-list", search, sortBy, sortOrder],
@@ -81,34 +62,20 @@ export default function AdminAboutPage() {
     },
   });
 
-  const saveMutation = useMutation({
-    mutationFn: async (payload: {
-      id?: string;
-      email: string;
-      location: string;
-      content: string;
-      isActive: boolean;
-    }) => {
-      const method = payload.id ? "PATCH" : "POST";
+  const duplicateMutation = useMutation({
+    mutationFn: async ({ email, location, content }: AboutItem) => {
       const res = await fetch("/api/about", {
-        method,
+        method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ email, location, content, isActive: false }),
       });
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error || "Failed to save");
-      }
-      return res.json();
+      if (!res.ok) throw new Error("Failed to duplicate");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["about-list"] });
-      toast.success(editingItem ? "About diperbarui" : "About ditambahkan");
-      setIsDialogOpen(false);
+      toast.success(t.about.added);
     },
-    onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "Gagal menyimpan");
-    },
+    onError: () => toast.error(t.about.saveError),
   });
 
   const toggleActiveMutation = useMutation({
@@ -123,10 +90,10 @@ export default function AdminAboutPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["about-list"] });
-      toast.success("Status isActive diperbarui");
+      toast.success(t.about.statusUpdated);
     },
     onError: () => {
-      toast.error("Gagal memperbarui status");
+      toast.error(t.about.statusError);
     },
   });
 
@@ -138,10 +105,10 @@ export default function AdminAboutPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["about-list"] });
-      toast.success("About dihapus");
+      toast.success(t.about.deleted);
     },
     onError: () => {
-      toast.error("Gagal menghapus");
+      toast.error(t.about.deleteError);
     },
   });
 
@@ -154,34 +121,9 @@ export default function AdminAboutPage() {
     }
   };
 
-  const openCreate = () => {
-    setEditingItem(null);
-    setEmail("");
-    setLocation("Jakarta, Indonesia");
-    setContent("");
-    setIsActive(true);
-    setIsDialogOpen(true);
-  };
-
-  const openEdit = (item: AboutItem) => {
-    setEditingItem(item);
-    setEmail(item.email);
-    setLocation(item.location);
-    setContent(item.content);
-    setIsActive(item.isActive);
-    setIsDialogOpen(true);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    saveMutation.mutate({
-      ...(editingItem ? { id: editingItem.id } : {}),
-      email,
-      location,
-      content,
-      isActive,
-    });
-  };
+  const date = (value: string) => (
+    <DateHover date={value}>{new Date(value).toLocaleString(lang === "id" ? "id-ID" : "en-US")}</DateHover>
+  );
 
   return (
     <div className="space-y-6">
@@ -194,7 +136,7 @@ export default function AdminAboutPage() {
             {t.about.subtitle}
           </p>
         </div>
-        <Button onClick={openCreate} className="gap-2">
+        <Button onClick={() => setDialog({})} className="gap-2">
           <Plus className="h-4 w-4" />
           {t.about.addAbout}
         </Button>
@@ -216,11 +158,11 @@ export default function AdminAboutPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Actions</TableHead>
+              <TableHead>{t.common.actions}</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Email</TableHead>
-              <TableHead>Location</TableHead>
-              <TableHead>Content</TableHead>
+              <TableHead>{t.about.location}</TableHead>
+              <TableHead>{t.about.content}</TableHead>
               <TableHead>
                 <Button
                   type="button"
@@ -229,7 +171,7 @@ export default function AdminAboutPage() {
                   onClick={() => handleSort("createdAt")}
                   className="-ml-3 h-8 gap-1"
                 >
-                  Created At
+                  {t.about.createdAt}
                   <ArrowUpDown className="h-3.5 w-3.5" />
                 </Button>
               </TableHead>
@@ -241,7 +183,7 @@ export default function AdminAboutPage() {
                   onClick={() => handleSort("updatedAt")}
                   className="-ml-3 h-8 gap-1"
                 >
-                  Updated At
+                  {t.about.updatedAt}
                   <ArrowUpDown className="h-3.5 w-3.5" />
                 </Button>
               </TableHead>
@@ -260,160 +202,103 @@ export default function AdminAboutPage() {
                   colSpan={7}
                   className="text-center py-8 text-muted-foreground"
                 >
-                  Tidak ada data About ditemukan.
+                  {t.about.empty}
                 </TableCell>
               </TableRow>
             ) : (
-              items.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell>
-                    <div className="flex items-center gap-1">
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        onClick={() => openEdit(item)}
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        disabled={saveMutation.isPending}
-                        onClick={() =>
-                          saveMutation.mutate({
-                            email: item.email,
-                            location: item.location,
-                            content: item.content,
-                            isActive: false,
-                          })
-                        }
-                      >
-                        <Copy className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        className="text-destructive"
-                        onClick={() => deleteMutation.mutate(item.id)}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2">
-                      <Switch
-                        checked={Boolean(item.isActive)}
-                        disabled={toggleActiveMutation.isPending}
-                        onCheckedChange={(checked) =>
-                          toggleActiveMutation.mutate({
-                            id: item.id,
-                            isActive: checked,
-                          })
-                        }
-                      />
-                      <Badge variant={item.isActive ? "default" : "secondary"}>
-                        {item.isActive ? "Active" : "Inactive"}
-                      </Badge>
-                    </div>
-                  </TableCell>
-                  <TableCell className="font-medium">{item.email}</TableCell>
-                  <TableCell>{item.location}</TableCell>
-                  <TableCell className="max-w-[240px]">
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <div className="truncate text-muted-foreground">
-                            {item.content.replace(/<[^>]+>/g, "")}
-                          </div>
-                        </TooltipTrigger>
-                        <TooltipContent className="max-w-xs">
-                          <p className="text-xs">
-                            {item.content.replace(/<[^>]+>/g, "")}
-                          </p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
-                  </TableCell>
-                  <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
-                    <DateHover date={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</DateHover>
-                  </TableCell>
-                  <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
-                    <DateHover date={item.updatedAt}>{new Date(item.updatedAt).toLocaleString()}</DateHover>
-                  </TableCell>
-                </TableRow>
-              ))
+              items.map((item) => {
+                const content = splitLanguages(item.content);
+                const text = (content[lang] || content.en).replace(/<[^>]+>/g, " ");
+                return (
+                  <TableRow
+                    key={item.id}
+                    className="cursor-pointer"
+                    onClick={() => router.push(`/admin/about/${item.id}`)}
+                  >
+                    <TableCell onClick={(e) => e.stopPropagation()}>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          aria-label={t.common.edit}
+                          onClick={() => setDialog({ item })}
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          aria-label={t.about.duplicate}
+                          disabled={duplicateMutation.isPending}
+                          onClick={() => duplicateMutation.mutate(item)}
+                        >
+                          <Copy className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          className="text-destructive"
+                          aria-label={t.common.delete}
+                          onClick={() => deleteMutation.mutate(item.id)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                    <TableCell onClick={(e) => e.stopPropagation()}>
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={Boolean(item.isActive)}
+                          disabled={toggleActiveMutation.isPending}
+                          onCheckedChange={(checked) =>
+                            toggleActiveMutation.mutate({
+                              id: item.id,
+                              isActive: checked,
+                            })
+                          }
+                        />
+                        <Badge variant={item.isActive ? "default" : "secondary"}>
+                          {item.isActive ? t.about.active : t.about.inactive}
+                        </Badge>
+                      </div>
+                    </TableCell>
+                    <TableCell className="font-medium">
+                      <Link href={`/admin/about/${item.id}`} className="hover:underline">
+                        {item.email}
+                      </Link>
+                    </TableCell>
+                    <TableCell>{item.location}</TableCell>
+                    <TableCell className="max-w-[240px]">
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <div className="truncate text-muted-foreground">
+                              {text}
+                            </div>
+                          </TooltipTrigger>
+                          <TooltipContent className="max-w-xs">
+                            <p className="text-xs">
+                              {text}
+                            </p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                    </TableCell>
+                    <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
+                      {date(item.createdAt)}
+                    </TableCell>
+                    <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
+                      {date(item.updatedAt)}
+                    </TableCell>
+                  </TableRow>
+                );
+              })
             )}
           </TableBody>
         </Table>
       </div>
 
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-lg">
-          <DialogHeader>
-            <DialogTitle>
-              {editingItem ? "Edit About" : "Add About"}
-            </DialogTitle>
-            <DialogDescription>
-              Isi detail kontak, lokasi, dan konten bio About.
-            </DialogDescription>
-          </DialogHeader>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="about-email">Public Email</Label>
-              <Input
-                id="about-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="about-location">Location</Label>
-              <Input
-                id="about-location"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="about-content">Bio / Content</Label>
-              <Textarea
-                id="about-content"
-                rows={5}
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-                required
-              />
-            </div>
-            <div className="flex items-center justify-between">
-              <Label htmlFor="about-active">Active (tampil di portfolio)</Label>
-              <Switch
-                id="about-active"
-                checked={isActive}
-                onCheckedChange={setIsActive}
-              />
-            </div>
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setIsDialogOpen(false)}
-              >
-                Cancel
-              </Button>
-              <Button type="submit" disabled={saveMutation.isPending}>
-                {saveMutation.isPending && (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                )}
-                Save
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+      {dialog && <AboutDialog item={dialog.item} onClose={() => setDialog(null)} />}
     </div>
   );
 }
