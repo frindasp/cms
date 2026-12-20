@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
+import { Languages, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@workspace/ui/components/button";
 import {
@@ -16,9 +16,11 @@ import {
 import { Input } from "@workspace/ui/components/input";
 import { Label } from "@workspace/ui/components/label";
 import { Switch } from "@workspace/ui/components/switch";
-import { Textarea } from "@workspace/ui/components/textarea";
 import { useTranslation } from "@/components/language-provider";
-import { joinLanguages, splitLanguages } from "@/lib/bilingual";
+import { RichTextEditor } from "@/components/rich-text-editor";
+import { joinLanguages, splitLanguages, type Bio } from "@/lib/bilingual";
+import { translateHtml } from "@/lib/translate";
+import { CvUpload } from "./cv-upload";
 
 export interface AboutItem {
   id: string;
@@ -29,6 +31,8 @@ export interface AboutItem {
   createdAt: string;
   updatedAt: string;
 }
+
+const other = { en: "id", id: "en" } as const;
 
 interface AboutDialogProps {
   /** Leave out to add a new entry. */
@@ -45,6 +49,37 @@ export function AboutDialog({ item, onClose, onSaved }: AboutDialogProps) {
   const [location, setLocation] = useState(item?.location ?? "Jakarta, Indonesia");
   const [content, setContent] = useState(splitLanguages(item?.content ?? ""));
   const [isActive, setIsActive] = useState(item?.isActive ?? true);
+
+  const update = (key: "en" | "id", change: Partial<Bio>) =>
+    setContent((prev) => ({ ...prev, [key]: { ...prev[key], ...change } }));
+
+  const translate = useMutation({
+    mutationFn: async (to: "en" | "id") => {
+      let started = 0;
+      const html = await translateHtml(content[other[to]].html, other[to], to, ({ step, done, total }) => {
+        if (step === "translate") {
+          const title = t.about.translating.replace("{done}", String(done)).replace("{total}", String(total));
+          toast.loading(title, { id: "translate", description: undefined });
+          return;
+        }
+        started ||= Date.now();
+        const elapsed = (Date.now() - started) / 1000;
+        const mb = (bytes: number) => (bytes / 1e6).toFixed(1);
+        const left = elapsed > 1 && done ? Math.ceil((elapsed * (total - done)) / done) : null;
+        toast.loading(`${t.about.downloadingModel} ${Math.floor((done / total) * 100)}%`, {
+          id: "translate",
+          description: `${mb(done)} / ${mb(total)} MB${left === null ? "" : ` · ${t.about.timeLeft.replace("{time}", `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`)}`}`,
+        });
+      });
+      update(to, { html });
+    },
+    onMutate: () => toast.loading(t.about.translatePreparing, { id: "translate", description: undefined }),
+    onSuccess: () => toast.success(t.about.translated, { id: "translate", description: undefined }),
+    onError: (err) => {
+      console.error(err);
+      toast.error(t.about.translateError, { id: "translate", description: undefined });
+    },
+  });
 
   const save = useMutation({
     mutationFn: async () => {
@@ -74,7 +109,7 @@ export function AboutDialog({ item, onClose, onSaved }: AboutDialogProps) {
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-4xl">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-5xl">
         <DialogHeader>
           <DialogTitle>{item ? t.about.editTitle : t.about.addTitle}</DialogTitle>
           <DialogDescription>{t.about.formDesc}</DialogDescription>
@@ -89,30 +124,43 @@ export function AboutDialog({ item, onClose, onSaved }: AboutDialogProps) {
               <Label htmlFor="about-location">{t.about.location}</Label>
               <Input id="about-location" value={location} onChange={(e) => setLocation(e.target.value)} required />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="about-content-id">{t.about.contentId}</Label>
-              <Textarea
-                id="about-content-id"
-                lang="id"
-                className="max-h-72"
-                rows={10}
-                value={content.id}
-                placeholder={t.about.contentIdPlaceholder}
-                onChange={(e) => setContent((prev) => ({ ...prev, id: e.target.value }))}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="about-content-en">{t.about.contentEn}</Label>
-              <Textarea
-                id="about-content-en"
-                lang="en"
-                className="max-h-72"
-                rows={10}
-                value={content.en}
-                onChange={(e) => setContent((prev) => ({ ...prev, en: e.target.value }))}
-                required
-              />
-            </div>
+            {([["id", t.about.contentId], ["en", t.about.contentEn]] as const).map(([key, label]) => (
+              <div key={key} className="flex min-w-0 flex-col gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Label asChild>
+                    <span>{label}</span>
+                  </Label>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={translate.isPending || !content[other[key]].html}
+                    onClick={() => translate.mutate(key)}
+                  >
+                    {translate.isPending && translate.variables === key ? (
+                      <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
+                    ) : (
+                      <Languages className="mr-1.5 h-4 w-4" />
+                    )}
+                    {key === "id" ? t.about.translateToId : t.about.translateToEn}
+                  </Button>
+                </div>
+                <RichTextEditor
+                  label={label}
+                  lang={key}
+                  value={content[key].html}
+                  placeholder={key === "id" ? t.about.contentIdPlaceholder : undefined}
+                  onChange={(html) => update(key, { html })}
+                  className="flex-1 sm:max-h-96"
+                />
+                <CvUpload
+                  label={key === "id" ? t.about.cvUploadId : t.about.cvUploadEn}
+                  lang={key}
+                  value={content[key].cv}
+                  onChange={(cv) => update(key, { cv })}
+                />
+              </div>
+            ))}
           </div>
           <div className="flex items-center justify-between">
             <Label htmlFor="about-active">{t.about.activeLabel}</Label>
@@ -122,7 +170,7 @@ export function AboutDialog({ item, onClose, onSaved }: AboutDialogProps) {
             <Button type="button" variant="outline" onClick={onClose}>
               {t.common.cancel}
             </Button>
-            <Button type="submit" disabled={save.isPending}>
+            <Button type="submit" disabled={save.isPending || translate.isPending || !content.en.html}>
               {save.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {t.common.save}
             </Button>

@@ -208,7 +208,7 @@ export default function AdminAboutPage() {
             ) : (
               items.map((item) => {
                 const content = splitLanguages(item.content);
-                const text = (content[lang] || content.en).replace(/<[^>]+>/g, " ");
+                const text = (content[lang].html || content.en.html).replace(/<[^>]+>/g, " ");
                 return (
                   <TableRow
                     key={item.id}

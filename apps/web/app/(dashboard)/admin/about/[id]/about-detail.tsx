@@ -10,8 +10,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/componen
 import { Separator } from "@workspace/ui/components/separator";
 import { DateHover } from "@/components/date-hover";
 import { useTranslation } from "@/components/language-provider";
+import { richText } from "@/components/rich-text-editor";
 import { splitLanguages } from "@/lib/bilingual";
 import { AboutDialog, type AboutItem } from "../about-dialog";
+import { CvViewer } from "../cv-viewer";
 
 export function AboutDetail({ item }: { item: AboutItem }) {
   const { lang, t } = useTranslation();
@@ -68,15 +70,22 @@ export function AboutDetail({ item }: { item: AboutItem }) {
               <CardTitle className="text-base">{title}</CardTitle>
             </CardHeader>
             <CardContent>
-              {content[key] ? (
+              {content[key].html ? (
                 <div
                   lang={key}
-                  className="space-y-3 text-sm leading-relaxed [&_a]:underline [&_ol]:ml-4 [&_ol]:list-decimal [&_ul]:ml-4 [&_ul]:list-disc"
-                  dangerouslySetInnerHTML={{ __html: content[key] }}
+                  className={richText}
+                  dangerouslySetInnerHTML={{ __html: content[key].html }}
                 />
               ) : (
                 <p className="text-sm text-muted-foreground">{t.about.contentIdEmpty}</p>
               )}
+              <div className="mt-4 border-t pt-4 text-sm">
+                {content[key].cv ? (
+                  <CvViewer url={content[key].cv} />
+                ) : (
+                  <span className="text-muted-foreground">{t.about.cvEmpty}</span>
+                )}
+              </div>
             </CardContent>
           </Card>
         ))}
