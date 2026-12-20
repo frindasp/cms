@@ -476,7 +476,7 @@ export default function BackupDetailPage() {
           title="Double click to edit"
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Database Type</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.backup.databaseType}</CardTitle>
             <Database className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -509,7 +509,7 @@ export default function BackupDetailPage() {
           title="Double click to edit"
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Host Address</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.backup.hostAddress}</CardTitle>
             <Server className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -557,7 +557,7 @@ export default function BackupDetailPage() {
           title="Double click to edit"
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Target Database</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.backup.targetDatabase}</CardTitle>
             <MapPin className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -588,7 +588,7 @@ export default function BackupDetailPage() {
           title="Double click to edit"
         >
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Connection Details</CardTitle>
+            <CardTitle>{t.backup.connectionDetails}</CardTitle>
             {editingSection === 'connection' && (
               <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
                 <Button size="sm" variant="ghost" onClick={() => setEditingSection(null)} className="h-8"><X className="h-4 w-4 mr-1" /> Cancel</Button>
@@ -665,7 +665,7 @@ export default function BackupDetailPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Recent Backups</CardTitle>
+                <CardTitle>{t.backup.recentBackups}</CardTitle>
                 <CardDescription>History of the last 10 backup attempts.</CardDescription>
               </div>
               <Button 
@@ -849,7 +849,7 @@ export default function BackupDetailPage() {
       <AlertDialog open={!!schemaToDrop} onOpenChange={(open) => !open && setSchemaToDrop(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Drop Database Schema?</AlertDialogTitle>
+            <AlertDialogTitle>{t.backup.dropSchemaTitle}</AlertDialogTitle>
             <AlertDialogDescription>
               Are you sure you want to drop the schema <span className="font-bold text-destructive underline">{schemaToDrop}</span>?
               This action is permanent and will DELETE all data and tables within this schema.
@@ -871,7 +871,7 @@ export default function BackupDetailPage() {
       <AlertDialog open={!!rollbackLogId} onOpenChange={(open) => !open && setRollbackLogId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Rollback Backup?</AlertDialogTitle>
+            <AlertDialogTitle>{t.backup.rollbackBackupTitle}</AlertDialogTitle>
             <AlertDialogDescription>
               Are you sure you want to rollback this backup? This action is permanent and will <span className="font-bold text-destructive">DELETE the backup schema</span> from the database.
             </AlertDialogDescription>
@@ -892,7 +892,7 @@ export default function BackupDetailPage() {
       <AlertDialog open={!!restoreLogId} onOpenChange={(open) => !open && setRestoreLogId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Restore Backup?</AlertDialogTitle>
+            <AlertDialogTitle>{t.backup.restoreBackupTitle}</AlertDialogTitle>
             <AlertDialogDescription>
               Are you sure you want to restore this backup? This may <span className="font-bold">overwrite current data</span> in your database.
             </AlertDialogDescription>
@@ -913,7 +913,7 @@ export default function BackupDetailPage() {
       <Dialog open={cloneDialogOpen} onOpenChange={setCloneDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Backup from other Source</DialogTitle>
+            <DialogTitle>{t.backup.backupFromSource}</DialogTitle>
             <DialogDescription>
               Copy a backup file from another database configuration and back it up into this database ({config.databaseName}).
             </DialogDescription>

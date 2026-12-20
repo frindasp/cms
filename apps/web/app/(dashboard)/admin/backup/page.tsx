@@ -151,7 +151,7 @@ export default function BackupListPage() {
     },
     {
       accessorKey: "name",
-      header: "Name",
+      header: t.backup.name,
       cell: ({ row }) => (
         <div className="flex items-center gap-2 font-medium">
           <Database className="h-4 w-4 text-muted-foreground" />
@@ -161,11 +161,11 @@ export default function BackupListPage() {
     },
     {
       accessorKey: "databaseType",
-      header: "Type",
+      header: t.backup.type,
     },
     {
       accessorKey: "host",
-      header: "Host",
+      header: t.backup.host,
       cell: ({ row }) => (
         <div 
           className="max-w-[200px] sm:max-w-[300px] md:max-w-[400px] lg:max-w-[500px] truncate" 
@@ -177,7 +177,7 @@ export default function BackupListPage() {
     },
     {
       accessorKey: "databaseName",
-      header: "Database/Bucket",
+      header: t.backup.databaseBucket,
       cell: ({ row }) => (
         <div 
           className="max-w-[150px] sm:max-w-[200px] md:max-w-[250px] truncate" 
@@ -226,19 +226,19 @@ export default function BackupListPage() {
       <AlertDialog open={!!deleteId} onOpenChange={(open) => !open && setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogTitle>{t.backup.confirmDeleteTitle}</AlertDialogTitle>
             <AlertDialogDescription>
               This action cannot be undone. This will permanently delete the
               database backup configuration.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t.common.cancel}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => deleteId && deleteMutation.mutate(deleteId)}
             >
-              Delete
+              {t.common.delete}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

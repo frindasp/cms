@@ -102,13 +102,13 @@ export default function AdminThemeSettingsPage() {
       <div className="flex items-center justify-between">
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
           <Palette className="h-7 w-7 text-primary" />
-          Theme Settings
+          {t.settings.themeTitle}
         </h2>
       </div>
 
       <Card className="w-full flex-1 flex flex-col">
         <CardHeader>
-          <CardTitle>Tema Tampilan</CardTitle>
+          <CardTitle>{t.settings.themeTitle}</CardTitle>
           <CardDescription>
             {t.settings.themeSubtitle}
           </CardDescription>
@@ -116,7 +116,7 @@ export default function AdminThemeSettingsPage() {
         <CardContent className="flex-1 space-y-6">
           <div className="space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Default
+              {t.settings.defaultGroup}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {DEFAULT_THEMES.map((opt) => {

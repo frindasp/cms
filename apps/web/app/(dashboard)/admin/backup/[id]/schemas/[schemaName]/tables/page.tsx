@@ -163,7 +163,7 @@ export default function SchemaTablesPage() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Tables</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.backup.totalTables}</CardTitle>
             <TableIcon className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -172,7 +172,7 @@ export default function SchemaTablesPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Approx. Total Rows</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.backup.approxTotalRows}</CardTitle>
             <Rows className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -183,7 +183,7 @@ export default function SchemaTablesPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Size</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.backup.totalSize}</CardTitle>
             <HardDrive className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
