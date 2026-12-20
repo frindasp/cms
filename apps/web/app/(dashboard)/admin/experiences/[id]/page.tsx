@@ -13,7 +13,10 @@ export default async function ExperienceDetailPage({
     include: {
       skills: { orderBy: { name: "asc" } },
       images: { orderBy: { order: "asc" } },
-      portfolios: { orderBy: { order: "asc" } },
+      portfolios: {
+        orderBy: { order: "asc" },
+        include: { images: { orderBy: { order: "asc" } } },
+      },
     },
   })
   if (!experience) notFound()

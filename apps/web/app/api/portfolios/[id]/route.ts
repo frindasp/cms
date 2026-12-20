@@ -47,7 +47,7 @@ export async function PUT(
     },
     include: {
       experience: { select: { id: true, company: true, role: true } },
-      images: true,
+      images: { orderBy: { order: "asc" } },
       tags: true,
     },
   })

@@ -13,6 +13,10 @@ export default async function EditExperiencePage({
     include: {
       skills: { orderBy: { name: "asc" } },
       images: { orderBy: { order: "asc" } },
+      portfolios: {
+        orderBy: { order: "asc" },
+        include: { images: { orderBy: { order: "asc" } } },
+      },
     },
   })
   if (!exp) notFound()
@@ -31,6 +35,7 @@ export default async function EditExperiencePage({
         skills: exp.skills.map((s: { name: string }) => s.name),
         description: exp.description as string[],
         images: exp.images,
+        portfolios: exp.portfolios,
         order: exp.order,
         isActive: exp.isActive,
       }}

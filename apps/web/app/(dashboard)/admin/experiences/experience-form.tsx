@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { computePeriodLabel } from "@/lib/period-label"
 import { SkillCombobox } from "@/components/skill-combobox"
 import { ExperienceImageUploader } from "@/components/experience-image-uploader"
+import { ExperiencePortfolios, type LinkedPortfolio } from "@/components/experience-portfolios"
 import { Button } from "@workspace/ui/components/button"
 import { Combobox } from "@workspace/ui/components/combobox"
 import { Input } from "@workspace/ui/components/input"
@@ -42,6 +43,7 @@ interface ExperienceFormData {
   skills: string[]
   description: string[]
   images: ExperienceImage[]
+  portfolios: LinkedPortfolio[]
   order: number
   isActive: boolean
 }
@@ -61,6 +63,7 @@ const emptyForm: ExperienceFormData = {
   skills: [],
   description: [],
   images: [],
+  portfolios: [],
   order: 0,
   isActive: true,
 }
@@ -99,8 +102,8 @@ export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
       const url = mode === "new" ? "/api/experiences" : `/api/experiences/${form.id}`
       const method = mode === "new" ? "POST" : "PUT"
 
-      // Send skills as names; images are managed separately via the uploader
-      const { images: _images, ...payload } = form
+      // Send skills as names; images and portfolios are saved separately by their own components
+      const { images: _images, portfolios: _portfolios, ...payload } = form
 
       const res = await fetch(url, {
         method,
@@ -282,6 +285,25 @@ export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
             <p className="text-sm">
               Images can be uploaded after saving this experience.
             </p>
+          </CardContent>
+        </Card>
+      )}
+
+      {mode === "edit" && form.id && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              {t.experiences.portfolioItems}
+              <Badge variant="secondary" className="text-xs">{form.portfolios.length}</Badge>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ExperiencePortfolios
+              experienceId={form.id}
+              company={form.company}
+              portfolios={form.portfolios}
+              onChange={(portfolios) => set("portfolios", portfolios)}
+            />
           </CardContent>
         </Card>
       )}

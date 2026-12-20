@@ -6,6 +6,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { computePeriodLabel } from "@/lib/period-label"
 import { ExperienceImageUploader } from "@/components/experience-image-uploader"
+import { ExperiencePortfolios } from "@/components/experience-portfolios"
 import { useTranslation } from "@/components/language-provider"
 import { Button } from "@workspace/ui/components/button"
 import { Badge } from "@workspace/ui/components/badge"
@@ -40,7 +41,6 @@ import {
   Briefcase,
   Plus,
   Trash2,
-  ExternalLink,
   Zap,
   ImageIcon,
   FolderOpen,
@@ -116,6 +116,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
     },
     onSuccess: (portfolio) => {
       setExp((prev) => ({ ...prev, portfolios: [...prev.portfolios, portfolio] }))
+      queryClient.invalidateQueries({ queryKey: ["portfolios"] })
       setPortfolioForm(emptyPortfolio)
       setPortfolioError("")
       setIsAddPortfolioOpen(false)
@@ -131,6 +132,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
     },
     onSuccess: (id) => {
       setExp((prev) => ({ ...prev, portfolios: prev.portfolios.filter((p) => p.id !== id) }))
+      queryClient.invalidateQueries({ queryKey: ["portfolios"] })
     },
   })
 
@@ -327,64 +329,42 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
           </div>
         </CardHeader>
         <CardContent>
-          {exp.portfolios.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              <FolderOpen className="w-8 h-8 mx-auto mb-2 opacity-40" />
-              <p className="text-sm">{t.experiences.noPortfolioItems}</p>
-              <p className="text-xs mt-1">{t.experiences.addProjectsAt.replace("{company}", exp.company)}</p>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              {exp.portfolios.map((p) => (
-                <div
-                  key={p.id}
-                  className="flex items-center justify-between rounded-md border border-border px-4 py-3 hover:bg-muted/50 transition-colors"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="font-medium text-sm truncate">{p.title}</p>
-                    {p.description && (
-                      <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{p.description}</p>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-1 ml-3">
-                    <Button variant="ghost" size="icon" className="h-7 w-7" asChild>
-                      <Link href={`/admin/portfolios/${p.id}`}>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </Link>
-                    </Button>
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-7 w-7 text-destructive hover:text-destructive"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>{t.experiences.deletePortfolioTitle}</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            {t.experiences.deletePortfolioDesc.replace("{title}", p.title)}
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>{t.common.cancel}</AlertDialogCancel>
-                          <AlertDialogAction
-                            onClick={() => deletePortfolioMutation.mutate(p.id)}
-                            className="bg-destructive hover:bg-destructive/90"
-                          >
-                            {t.common.delete}
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          <ExperiencePortfolios
+            experienceId={exp.id}
+            company={exp.company}
+            portfolios={exp.portfolios}
+            onChange={(portfolios) => setExp((prev) => ({ ...prev, portfolios }))}
+            renderActions={(p) => (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7 text-destructive hover:text-destructive"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>{t.experiences.deletePortfolioTitle}</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {t.experiences.deletePortfolioDesc.replace("{title}", p.title)}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t.common.cancel}</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => deletePortfolioMutation.mutate(p.id)}
+                      className="bg-destructive hover:bg-destructive/90"
+                    >
+                      {t.common.delete}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            )}
+          />
         </CardContent>
       </Card>
     </div>

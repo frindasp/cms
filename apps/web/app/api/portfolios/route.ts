@@ -18,6 +18,23 @@ export async function GET(req: Request) {
   return NextResponse.json(portfolios)
 }
 
+/** Saves the display order: body `{ ids }`, first to last. */
+export async function PATCH(req: Request) {
+  const session = await auth()
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+
+  const { ids } = await req.json()
+  if (!Array.isArray(ids) || !ids.every((id) => typeof id === "string")) {
+    return NextResponse.json({ error: "ids must be an array of strings" }, { status: 400 })
+  }
+
+  // updateMany skips an item that was deleted meanwhile instead of failing the whole order.
+  await prisma.$transaction(
+    ids.map((id, order) => prisma.portfolio.updateMany({ where: { id }, data: { order } }))
+  )
+  return NextResponse.json({ success: true })
+}
+
 export async function POST(req: Request) {
   const session = await auth()
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
