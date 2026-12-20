@@ -5,8 +5,10 @@ import { BackupForm, BackupSubmitValues } from "@/components/backup-form";
 import { APP_ROUTES, API_ROUTES } from "@/lib/constants";
 import { useState } from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@workspace/ui/components/card";
+import { useTranslation } from "@/components/language-provider";
 
 export default function BackupCreatePage() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -36,13 +38,13 @@ export default function BackupCreatePage() {
   return (
     <div className="flex flex-col h-[calc(100vh-8rem)] space-y-4 overflow-hidden">
       <div className="flex items-center justify-between shrink-0">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Create Backup Configuration</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t.backup.createTitle}</h2>
       </div>
       <Card className="w-full flex-1 min-h-0 flex flex-col">
         <CardHeader className="shrink-0">
-          <CardTitle>Configuration Details</CardTitle>
+          <CardTitle>{t.backup.configDetails}</CardTitle>
           <CardDescription>
-            Enter the connection details for your database.
+            {t.backup.createDesc}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex-1 min-h-0 flex flex-col">

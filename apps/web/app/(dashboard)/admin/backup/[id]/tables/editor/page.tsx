@@ -27,8 +27,10 @@ import { Button } from "@workspace/ui/components/button"
 import { Card, CardContent } from "@workspace/ui/components/card"
 import { Input } from "@workspace/ui/components/input"
 import { toast } from "sonner"
+import { useTranslation } from "@/components/language-provider"
 
 export default function BackupQueriesListPage() {
+  const { t } = useTranslation()
   const params = useParams()
   const id = params.id as string
   const router = useRouter()
@@ -76,7 +78,7 @@ export default function BackupQueriesListPage() {
       q.description?.toLowerCase().includes(search.toLowerCase())
   )
 
-  if (isLoading) return <div className="p-8">Loading scripts...</div>
+  if (isLoading) return <div className="p-8">{t.common.loading}</div>
 
   return (
     <div className="space-y-4">
@@ -90,7 +92,7 @@ export default function BackupQueriesListPage() {
             <ChevronLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h2 className="text-3xl font-bold tracking-tight">SQL Scripts</h2>
+            <h2 className="text-3xl font-bold tracking-tight">{t.backup.sqlScripts}</h2>
             <p className="text-sm text-muted-foreground">
               Manage your saved queries for {config?.databaseName}
             </p>
@@ -99,7 +101,7 @@ export default function BackupQueriesListPage() {
         <Button asChild>
           <Link href={`/admin/backup/${id}/tables/editor/create`}>
             <Plus className="mr-2 h-4 w-4" />
-            New SQL Script
+            {t.backup.newSqlScript}
           </Link>
         </Button>
       </div>
@@ -108,7 +110,7 @@ export default function BackupQueriesListPage() {
         <div className="relative max-w-sm flex-1">
           <Search className="absolute top-2.5 left-2.5 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search scripts..."
+            placeholder={t.backup.searchScripts}
             className="pl-8"
             value={search}
             onChange={(e) => setSearch(e.target.value)}

@@ -23,8 +23,10 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@work
 import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
 import { Badge } from "@workspace/ui/components/badge";
+import { useTranslation } from "@/components/language-provider";
 
 export default function BackupTablesPage() {
+  const { t } = useTranslation();
   const params = useParams();
   const id = params.id as string;
   const router = useRouter();
@@ -68,8 +70,8 @@ export default function BackupTablesPage() {
     table.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  if (isLoadingConfig || isLoadingTables) return <div className="p-8">Loading data...</div>;
-  if (!config) return <div className="p-8">Configuration not found</div>;
+  if (isLoadingConfig || isLoadingTables) return <div className="p-8">{t.common.loading}</div>;
+  if (!config) return <div className="p-8">{t.backup.configNotFound}</div>;
 
   return (
     <div className="space-y-4">
@@ -78,7 +80,7 @@ export default function BackupTablesPage() {
           <ChevronLeft className="h-4 w-4" />
         </Button>
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Tables Explorer</h2>
+          <h2 className="text-3xl font-bold tracking-tight">{t.backup.tablesExplorer}</h2>
           <div className="flex items-center gap-2 text-muted-foreground">
             <Database className="h-4 w-4" />
             <span>{targetDbName || config.databaseName}</span>
@@ -105,7 +107,7 @@ export default function BackupTablesPage() {
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search tables..."
+            placeholder={t.backup.searchTables}
             className="pl-8"
             value={search}
             onChange={(e) => setSearch(e.target.value)}

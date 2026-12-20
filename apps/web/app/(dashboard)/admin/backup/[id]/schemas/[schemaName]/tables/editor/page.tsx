@@ -30,8 +30,10 @@ import { Card, CardContent } from "@workspace/ui/components/card"
 import { Input } from "@workspace/ui/components/input"
 import { toast } from "sonner"
 import { Badge } from "@workspace/ui/components/badge"
+import { useTranslation } from "@/components/language-provider"
 
 export default function SchemaBackupQueriesListPage() {
+  const { t } = useTranslation()
   const params = useParams()
   const id = params.id as string
   const schemaName = params.schemaName as string
@@ -82,7 +84,7 @@ export default function SchemaBackupQueriesListPage() {
       q.description?.toLowerCase().includes(search.toLowerCase())
   )
 
-  if (isLoading) return <div className="p-8">Loading scripts...</div>
+  if (isLoading) return <div className="p-8">{t.common.loading}</div>
 
   return (
     <div className="space-y-4">
@@ -103,7 +105,7 @@ export default function SchemaBackupQueriesListPage() {
 
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-3xl font-bold tracking-tight">SQL Scripts</h2>
+          <h2 className="text-3xl font-bold tracking-tight">{t.backup.sqlScripts}</h2>
           <div className="flex items-center gap-2 text-muted-foreground">
             <Database className="h-4 w-4" />
             <span>{schemaName}</span>
@@ -113,7 +115,7 @@ export default function SchemaBackupQueriesListPage() {
         <Button asChild>
           <Link href={`/admin/backup/${id}/schemas/${schemaName}/tables/editor/create`}>
             <Plus className="mr-2 h-4 w-4" />
-            New SQL Script
+            {t.backup.newSqlScript}
           </Link>
         </Button>
       </div>

@@ -24,8 +24,10 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@work
 import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
 import { Badge } from "@workspace/ui/components/badge";
+import { useTranslation } from "@/components/language-provider";
 
 export default function SchemaTablesPage() {
+  const { t } = useTranslation();
   const params = useParams();
   const id = params.id as string;
   const schemaName = params.schemaName as string;
@@ -56,8 +58,8 @@ export default function SchemaTablesPage() {
     table.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  if (isLoadingConfig || isLoadingTables) return <div className="p-8">Loading tables data...</div>;
-  if (!config) return <div className="p-8">Configuration not found</div>;
+  if (isLoadingConfig || isLoadingTables) return <div className="p-8">{t.common.loading}</div>;
+  if (!config) return <div className="p-8">{t.backup.configNotFound}</div>;
 
   return (
     <div className="space-y-4">
@@ -78,7 +80,7 @@ export default function SchemaTablesPage() {
 
       <div className="flex items-center gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Tables Explorer</h2>
+          <h2 className="text-3xl font-bold tracking-tight">{t.backup.tablesExplorer}</h2>
           <div className="flex items-center gap-2 text-muted-foreground">
             <Database className="h-4 w-4" />
             <span>{schemaName}</span>

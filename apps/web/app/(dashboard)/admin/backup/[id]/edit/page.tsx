@@ -6,8 +6,10 @@ import { BackupForm, BackupSubmitValues } from "@/components/backup-form";
 import { APP_ROUTES, API_ROUTES } from "@/lib/constants";
 import { useState } from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@workspace/ui/components/card";
+import { useTranslation } from "@/components/language-provider";
 
 export default function BackupEditPage() {
+  const { t } = useTranslation();
   const router = useRouter();
   const params = useParams();
   const id = params.id as string;
@@ -45,19 +47,19 @@ export default function BackupEditPage() {
     }
   };
 
-  if (isFetching) return <div className="p-8">Loading configuration...</div>;
-  if (!config) return <div className="p-8">Configuration not found</div>;
+  if (isFetching) return <div className="p-8">{t.backup.loadingConfig}</div>;
+  if (!config) return <div className="p-8">{t.backup.configNotFound}</div>;
 
   return (
     <div className="flex flex-col h-full min-h-[calc(100vh-8rem)] space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Edit Backup Configuration</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t.backup.editTitle}</h2>
       </div>
       <Card className="w-full flex-1 flex flex-col">
         <CardHeader>
           <CardTitle>{config.name}</CardTitle>
           <CardDescription>
-            Update the connection details for your database.
+            {t.backup.editDesc}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex-1">
