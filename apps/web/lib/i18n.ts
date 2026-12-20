@@ -237,7 +237,7 @@ export const translations = {
       bioTitle: "Konten Bio / Tentang",
       bioDesc: "Konten rich text yang ditampilkan di bagian Tentang.",
       saveChanges: "Simpan Perubahan",
-      addAbout: "Tambah About",
+      addAbout: "Tambah",
       searchPlaceholder: "Cari berdasarkan email, lokasi, atau konten...",
     },
     chat: {
@@ -577,7 +577,7 @@ export const translations = {
       bioTitle: "Bio / About Content",
       bioDesc: "Rich text content displayed in the About section. Supports formatting, lists, and links.",
       saveChanges: "Save Changes",
-      addAbout: "Add About",
+      addAbout: "Add",
       searchPlaceholder: "Search by email, location, or content...",
     },
     chat: {
