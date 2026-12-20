@@ -138,7 +138,7 @@ export function ExperienceDetailClient({ experience: initial }: ExperienceDetail
   const coverImage = exp.images.find(img => img.isLogo) || exp.images[0]
 
   return (
-    <div className="space-y-6 max-w-3xl">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
         <Button variant="ghost" size="icon" asChild>

@@ -130,7 +130,7 @@ export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
   const employmentTypes = ["Purnawaktu", "Paruh Waktu", "Kontrak", "Magang", "Pekerja Lepas", "Sementara"]
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl">
+    <form onSubmit={handleSubmit} className="space-y-6">
       <div className="flex items-center gap-3">
         <Button variant="ghost" size="icon" asChild>
           <Link href="/admin/experiences">

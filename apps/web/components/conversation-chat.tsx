@@ -674,7 +674,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
   if (status === "loading") return <div className="flex justify-center p-10"><Loader2 className="animate-spin" /></div>;
 
   return (
-    <div className="flex flex-col lg:flex-row h-full w-full gap-4 max-w-7xl mx-auto">
+    <div className="flex flex-col lg:flex-row h-full w-full gap-4">
       <Card className={cn(
         "w-full lg:w-80 flex flex-col border-primary/10 bg-card/40 backdrop-blur-2xl shadow-2xl rounded-3xl overflow-hidden shrink-0 h-full",
         (selectedThread || activeTab === "new-chat") && "hidden lg:flex"
@@ -756,7 +756,7 @@ export default function ConversationChat({ defaultTab = "message" }: Conversatio
         (!selectedThread && activeTab !== "new-chat") && "hidden lg:flex"
       )}>
         {activeTab === "new-chat" ? (
-             <div className="flex-1 flex flex-col p-4 md:p-12 max-w-2xl mx-auto w-full">
+             <div className="flex-1 flex flex-col p-4 md:p-12 w-full">
                 <div className="flex items-center gap-2 mb-4 lg:hidden">
                     <Button 
                         variant="ghost" 

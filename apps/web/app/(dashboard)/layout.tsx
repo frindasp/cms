@@ -21,7 +21,7 @@ export default async function DashboardLayout({
   return (
     <SidebarProvider className="h-dvh max-h-dvh overflow-hidden">
       <AppSidebar />
-      <SidebarInset className="h-dvh max-h-dvh flex flex-col overflow-hidden">
+      <SidebarInset className="page-glow h-dvh max-h-dvh flex flex-col overflow-hidden">
         <header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4">
           <div className="flex items-center gap-2">
             <SidebarTrigger className="-ml-1" />

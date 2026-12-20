@@ -95,7 +95,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-svh items-center justify-center bg-muted/40 p-6">
+    <div className="flex min-h-svh items-center justify-center bg-muted/40 page-glow p-6">
       <Suspense fallback={<Card className="w-full max-w-md p-8 text-center text-sm text-muted-foreground">Loading...</Card>}>
         <LoginForm />
       </Suspense>
