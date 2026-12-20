@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { X, Plus, ChevronsUpDown, Loader2 } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 import { Input } from "@workspace/ui/components/input"
+import { useTranslation } from "@/components/language-provider"
 
 interface Skill {
   id: string
@@ -17,23 +18,24 @@ interface SkillComboboxProps {
   onChange: (names: string[]) => void
 }
 
-async function fetchSkills(): Promise<Skill[]> {
+async function fetchSkills(errorMsg: string): Promise<Skill[]> {
   const res = await fetch("/api/skills")
-  if (!res.ok) throw new Error("Failed to fetch skills")
+  if (!res.ok) throw new Error(errorMsg)
   return res.json()
 }
 
-async function createSkill(name: string): Promise<Skill> {
+async function createSkill(name: string, errorMsg: string): Promise<Skill> {
   const res = await fetch("/api/skills", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name }),
   })
-  if (!res.ok) throw new Error("Failed to create skill")
+  if (!res.ok) throw new Error(errorMsg)
   return res.json()
 }
 
 export function SkillCombobox({ value, onChange }: SkillComboboxProps) {
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
   const [inputValue, setInputValue] = useState("")
@@ -42,12 +44,12 @@ export function SkillCombobox({ value, onChange }: SkillComboboxProps) {
 
   const { data: allSkills = [], isLoading } = useQuery<Skill[]>({
     queryKey: ["skills"],
-    queryFn: fetchSkills,
+    queryFn: () => fetchSkills(t.skills.fetchError),
     staleTime: 1000 * 60 * 5, // 5 min
   })
 
   const { mutate: addSkill, isPending: isCreating } = useMutation({
-    mutationFn: createSkill,
+    mutationFn: (name: string) => createSkill(name, t.skills.createError),
     onSuccess: (skill) => {
       queryClient.invalidateQueries({ queryKey: ["skills"] })
       if (!value.includes(skill.name)) {
@@ -140,7 +142,7 @@ export function SkillCombobox({ value, onChange }: SkillComboboxProps) {
                 type="button"
                 onClick={() => handleRemove(name)}
                 className="text-primary/60 hover:text-destructive transition-colors"
-                aria-label={`Remove ${name}`}
+                aria-label={t.skills.removeAria.replace("{name}", name)}
               >
                 <X className="w-3 h-3" />
               </button>
@@ -162,7 +164,7 @@ export function SkillCombobox({ value, onChange }: SkillComboboxProps) {
               }}
               onFocus={() => setOpen(true)}
               onKeyDown={handleKeyDown}
-              placeholder="Search or add a skill…"
+              placeholder={t.skills.searchOrAdd}
               className="pr-8"
             />
             <ChevronsUpDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
@@ -181,7 +183,7 @@ export function SkillCombobox({ value, onChange }: SkillComboboxProps) {
               ) : (
                 <Plus className="w-3.5 h-3.5" />
               )}
-              Add
+              {t.common.add}
             </Button>
           )}
         </div>
@@ -192,15 +194,15 @@ export function SkillCombobox({ value, onChange }: SkillComboboxProps) {
             {isLoading ? (
               <div className="flex items-center justify-center py-4 text-muted-foreground text-sm gap-2">
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Loading skills…
+                {t.skills.loadingSkills}
               </div>
             ) : filtered.length === 0 && !inputValue.trim() ? (
               <p className="text-center text-sm text-muted-foreground py-4">
-                All available skills selected.
+                {t.skills.allSelected}
               </p>
             ) : filtered.length === 0 && inputValue.trim() ? (
               <div className="px-3 py-3 text-sm">
-                <p className="text-muted-foreground mb-2">No skill found.</p>
+                <p className="text-muted-foreground mb-2">{t.skills.noSkillFound}</p>
                 <button
                   type="button"
                   onClick={handleCreate}
@@ -208,7 +210,7 @@ export function SkillCombobox({ value, onChange }: SkillComboboxProps) {
                   className="flex items-center gap-1.5 text-primary hover:underline text-sm"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  Create &quot;{inputValue.trim()}&quot;
+                  {t.skills.createSkill.replace("{name}", inputValue.trim())}
                 </button>
               </div>
             ) : (
@@ -233,7 +235,7 @@ export function SkillCombobox({ value, onChange }: SkillComboboxProps) {
                       className="w-full text-left px-3 py-2 text-sm text-primary hover:bg-accent flex items-center gap-1.5"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      Create &quot;{inputValue.trim()}&quot;
+                      {t.skills.createSkill.replace("{name}", inputValue.trim())}
                     </button>
                   </li>
                 )}
@@ -244,9 +246,9 @@ export function SkillCombobox({ value, onChange }: SkillComboboxProps) {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Type to search existing skills or create a new one. Press{" "}
+        {t.skills.hintPrefix}{" "}
         <kbd className="px-1 py-0.5 rounded border border-border bg-muted text-xs">Enter</kbd>{" "}
-        to select.
+        {t.skills.hintSuffix}
       </p>
     </div>
   )

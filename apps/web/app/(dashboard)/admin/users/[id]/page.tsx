@@ -6,8 +6,10 @@ import { UserActivityTable } from "@/components/user-activity-table";
 import { Badge } from "@workspace/ui/components/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card";
 import { Calendar, Mail, Shield, User as UserIcon } from "lucide-react";
+import { useTranslation } from "@/components/language-provider";
 
 export default function UserDetailPage() {
+  const { t } = useTranslation();
   const params = useParams();
   const searchParams = useSearchParams();
   const id = params.id as string;
@@ -17,18 +19,18 @@ export default function UserDetailPage() {
     queryKey: ["user", id],
     queryFn: async () => {
       const res = await fetch(`/api/users/${id}`);
-      if (!res.ok) throw new Error("User not found");
+      if (!res.ok) throw new Error(t.users.userNotFound);
       return res.json();
     },
   });
 
-  if (isLoading) return <div>Loading...</div>;
-  if (!user) return <div>User not found</div>;
+  if (isLoading) return <div>{t.common.loading}</div>;
+  if (!user) return <div>{t.users.userNotFound}</div>;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight">{user.name || "User Detail"}</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{user.name || t.users.userDetail}</h1>
         <div className="flex items-center gap-2 text-muted-foreground">
           <Badge variant="secondary">{user.role?.name}</Badge>
           <span>•</span>
@@ -41,7 +43,7 @@ export default function UserDetailPage() {
           <CardHeader>
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <Mail className="h-4 w-4" />
-              Email Address
+              {t.users.emailAddress}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -52,7 +54,7 @@ export default function UserDetailPage() {
           <CardHeader>
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <Calendar className="h-4 w-4" />
-              Joined At
+              {t.users.joinedAt}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -65,12 +67,12 @@ export default function UserDetailPage() {
           <CardHeader>
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <Shield className="h-4 w-4" />
-              Two-Factor Auth
+              {t.users.twoFactorAuth}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {user.twoFactorEnabled ? "Enabled" : "Disabled"}
+              {user.twoFactorEnabled ? t.users.enabled : t.users.disabled}
             </div>
           </CardContent>
         </Card>
@@ -78,7 +80,7 @@ export default function UserDetailPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Activity History</CardTitle>
+          <CardTitle>{t.users.activityHistory}</CardTitle>
         </CardHeader>
         <CardContent>
           <UserActivityTable userId={id} pageSize={10} scrollToId={activityId} />

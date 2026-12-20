@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import { Badge } from "@workspace/ui/components/badge"
 import { Input } from "@workspace/ui/components/input"
 import { X, Search } from "lucide-react"
+import { useTranslation } from "@/components/language-provider"
 
 interface Tag {
   id: string
@@ -16,7 +17,8 @@ interface TagInputProps {
   placeholder?: string
 }
 
-export function TagInput({ value, onChange, placeholder = "Add tag..." }: TagInputProps) {
+export function TagInput({ value, onChange, placeholder }: TagInputProps) {
+  const { t } = useTranslation()
   const [input, setInput] = useState("")
   const [suggestions, setSuggestions] = useState<Tag[]>([])
   const [showSuggestions, setShowSuggestions] = useState(false)
@@ -83,7 +85,7 @@ export function TagInput({ value, onChange, placeholder = "Add tag..." }: TagInp
               }
             }}
             className="border-0 focus-visible:ring-0 h-8 px-1"
-            placeholder={value.length === 0 ? placeholder : ""}
+            placeholder={value.length === 0 ? (placeholder ?? t.common.addTagPlaceholder) : ""}
           />
           {showSuggestions && suggestions.length > 0 && (
             <div className="absolute top-full left-0 w-full mt-1 bg-popover text-popover-foreground border rounded-md shadow-lg z-50 overflow-hidden">
@@ -101,7 +103,7 @@ export function TagInput({ value, onChange, placeholder = "Add tag..." }: TagInp
           )}
         </div>
       </div>
-      <p className="text-[10px] text-muted-foreground px-1">Press Enter to add multiple tags</p>
+      <p className="text-[10px] text-muted-foreground px-1">{t.common.pressEnterTags}</p>
     </div>
   )
 }

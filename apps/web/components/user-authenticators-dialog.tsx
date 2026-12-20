@@ -17,6 +17,7 @@ import {
 } from "@workspace/ui/components/table";
 import { Badge } from "@workspace/ui/components/badge";
 import { ShieldCheck, Monitor, Smartphone, Shield } from "lucide-react";
+import { useTranslation } from "@/components/language-provider";
 
 type Authenticator = {
   id: string;
@@ -37,12 +38,13 @@ export function UserAuthenticatorsDialog({
   userName,
   onClose,
 }: UserAuthenticatorsDialogProps) {
+  const { t } = useTranslation();
   const { data: authenticators, isLoading } = useQuery<Authenticator[]>({
     queryKey: ["user-authenticators", userId],
     queryFn: async () => {
       if (!userId) return [];
       const res = await fetch(`/api/users/${userId}/authenticators`);
-      if (!res.ok) throw new Error("Failed to fetch");
+      if (!res.ok) throw new Error(t.users.fetchError);
       return res.json();
     },
     enabled: !!userId,
@@ -54,26 +56,26 @@ export function UserAuthenticatorsDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-primary" />
-            Security Keys - {userName}
+            {t.users.securityKeys} - {userName}
           </DialogTitle>
         </DialogHeader>
 
         {isLoading ? (
-          <div className="py-10 text-center">Loading authenticators...</div>
+          <div className="py-10 text-center">{t.users.loadingAuthenticators}</div>
         ) : (authenticators?.length || 0) === 0 ? (
           <div className="py-10 text-center text-muted-foreground bg-muted/50 rounded-lg border border-dashed">
             <Shield className="h-10 w-10 mx-auto mb-3 opacity-20" />
-            No Passkeys/Authenticators found for this user.
+            {t.users.noAuthenticators}
           </div>
         ) : (
           <div className="border rounded-md">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Credential ID</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Transports</TableHead>
+                  <TableHead>{t.users.type}</TableHead>
+                  <TableHead>{t.users.credentialId}</TableHead>
+                  <TableHead>{t.users.status}</TableHead>
+                  <TableHead>{t.users.transports}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -97,11 +99,11 @@ export function UserAuthenticatorsDialog({
                     <TableCell>
                       {auth.credentialBackedUp ? (
                         <Badge variant="outline" className="text-emerald-500 border-emerald-500/30 bg-emerald-500/10">
-                          Backed Up
+                          {t.users.backedUp}
                         </Badge>
                       ) : (
                         <Badge variant="outline" className="text-amber-500 border-amber-500/30 bg-amber-500/10">
-                          Local Only
+                          {t.users.localOnly}
                         </Badge>
                       )}
                     </TableCell>
