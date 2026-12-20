@@ -34,3 +34,8 @@ export function LanguageToggle() {
     </DropdownMenu>
   );
 }
+
+export function AdminPanelTitle() {
+  const { t } = useTranslation();
+  return <>{t.header.adminPanel}</>;
+}

@@ -1,6 +1,6 @@
 import { AppSidebar } from "@/components/app-sidebar";
 import { DashboardShell } from "@/components/dashboard-shell";
-import { LanguageToggle } from "@/components/language-toggle";
+import { AdminPanelTitle, LanguageToggle } from "@/components/language-toggle";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@workspace/ui/components/sidebar";
 import { Separator } from "@workspace/ui/components/separator";
 import { auth } from "@/auth";
@@ -27,7 +27,7 @@ export default async function DashboardLayout({
             <SidebarTrigger className="-ml-1" />
             <Separator orientation="vertical" className="mr-2 h-4" />
             <div className="flex items-center gap-2 font-medium">
-              Admin Panel
+              <AdminPanelTitle />
             </div>
           </div>
           <LanguageToggle />
