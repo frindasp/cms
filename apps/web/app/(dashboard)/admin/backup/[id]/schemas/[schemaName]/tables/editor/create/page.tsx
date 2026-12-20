@@ -200,7 +200,7 @@ export default function SchemaBackupQueryCreatePage() {
         <div className="md:col-span-3 space-y-4 overflow-auto pr-2 custom-scrollbar">
           <Card>
             <CardHeader>
-              <CardTitle>Details</CardTitle>
+              <CardTitle>{t.backup.details}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -258,7 +258,7 @@ export default function SchemaBackupQueryCreatePage() {
           </Card>
 
           <Card className="h-1/3 flex flex-col overflow-hidden">
-             <CardHeader className="py-2 border-b"><CardTitle className="text-sm">Results</CardTitle></CardHeader>
+             <CardHeader className="py-2 border-b"><CardTitle className="text-sm">{t.backup.results}</CardTitle></CardHeader>
              <CardContent className="flex-1 p-0 overflow-auto">
                 {results ? (
                    <table className="w-full text-xs">

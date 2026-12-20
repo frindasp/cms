@@ -213,6 +213,10 @@ export const translations = {
       totalTables: "Total Tabel",
       approxTotalRows: "Perkiraan Total Baris",
       totalSize: "Total Ukuran",
+      description: "Deskripsi",
+      details: "Detail",
+      scriptDetails: "Detail Skrip",
+      results: "Hasil",
     },
     uploader: {
       deleteFailed: "Gagal menghapus",
@@ -712,6 +716,10 @@ export const translations = {
       totalTables: "Total Tables",
       approxTotalRows: "Approx. Total Rows",
       totalSize: "Total Size",
+      description: "Description",
+      details: "Details",
+      scriptDetails: "Script Details",
+      results: "Results",
     },
     uploader: {
       deleteFailed: "Delete failed",

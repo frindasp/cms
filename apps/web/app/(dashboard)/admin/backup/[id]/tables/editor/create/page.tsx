@@ -198,7 +198,7 @@ export default function BackupQueryCreatePage() {
         <div className="md:col-span-3 space-y-4 overflow-auto pr-2 custom-scrollbar">
           <Card>
             <CardHeader>
-              <CardTitle>Script Details</CardTitle>
+              <CardTitle>{t.backup.scriptDetails}</CardTitle>
               <CardDescription>Give your script a name and description.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -303,7 +303,7 @@ export default function BackupQueryCreatePage() {
           <Card className="flex min-h-[220px] flex-col md:min-h-0 md:flex-1">
             <CardHeader className="py-2 px-4 border-b flex flex-row items-center justify-between space-y-0">
               <div className="space-y-0.5">
-                <CardTitle className="text-sm">Results</CardTitle>
+                <CardTitle className="text-sm">{t.backup.results}</CardTitle>
                 <CardDescription className="text-[10px]">
                   {results ? `${Array.isArray(results) ? results.length : 0} rows found` : "Run query to see results"}
                 </CardDescription>

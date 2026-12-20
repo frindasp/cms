@@ -128,7 +128,7 @@ export default function BackupQueriesListPage() {
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[300px]">Script Name</TableHead>
-                <TableHead>Description</TableHead>
+                <TableHead>{t.backup.description}</TableHead>
                 <TableHead className="w-[180px]">Last Updated</TableHead>
                 <TableHead className="w-[150px] text-right">Actions</TableHead>
               </TableRow>

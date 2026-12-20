@@ -316,7 +316,7 @@ export default function BackupQueryEditPage() {
         <div className="custom-scrollbar space-y-4 overflow-auto pr-2 md:col-span-3">
           <Card>
             <CardHeader>
-              <CardTitle>Script Details</CardTitle>
+              <CardTitle>{t.backup.scriptDetails}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -456,7 +456,7 @@ export default function BackupQueryEditPage() {
           <Card className="flex min-h-[220px] flex-col md:min-h-0 md:flex-1">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b px-4 py-2">
               <div className="space-y-0.5">
-                <CardTitle className="text-sm">Results</CardTitle>
+                <CardTitle className="text-sm">{t.backup.results}</CardTitle>
                 <CardDescription className="text-[10px]">
                   {results
                     ? `${Array.isArray(results) ? results.length : 0} rows found`
