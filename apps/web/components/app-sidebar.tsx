@@ -52,71 +52,29 @@ import {
 } from "@workspace/ui/components/dropdown-menu";
 
 import { APP_ROUTES } from "@/lib/constants";
-
-const items = [
-  {
-    title: "Dashboard",
-    url: APP_ROUTES.ADMIN.DASHBOARD,
-    icon: LayoutDashboard,
-  },
-  {
-    title: "Chat",
-    url: APP_ROUTES.ADMIN.CHAT,
-    icon: MessageSquare,
-  },
-  {
-    title: "Resend",
-    url: APP_ROUTES.ADMIN.RESEND.EMAILS,
-    icon: Mail,
-  },
-  {
-    title: "Users",
-    url: APP_ROUTES.ADMIN.USERS,
-    icon: User,
-  },
-  {
-    title: "Roles",
-    url: APP_ROUTES.ADMIN.ROLES,
-    icon: Shield,
-  },
-  {
-    title: "Verification Tokens",
-    url: APP_ROUTES.ADMIN.VERIFICATION_TOKENS,
-    icon: Shield,
-  },
-  {
-    title: "User Activity",
-    url: APP_ROUTES.ADMIN.ACTIVITY,
-    icon: LayoutDashboard,
-  },
-];
-
-const portfolioItems = [
-  {
-    title: "About",
-    url: APP_ROUTES.ADMIN.ABOUT,
-    icon: FileText,
-  },
-  {
-    title: "Experiences",
-    url: APP_ROUTES.ADMIN.EXPERIENCES,
-    icon: Briefcase,
-  },
-  {
-    title: "Skills",
-    url: APP_ROUTES.ADMIN.SKILLS,
-    icon: Zap,
-  },
-  {
-    title: "Portfolio",
-    url: APP_ROUTES.ADMIN.PORTFOLIOS,
-    icon: FolderOpen,
-  },
-];
+import { useTranslation } from "@/components/language-provider";
 
 export function AppSidebar() {
   const pathname = usePathname();
   const { data: session } = useSession();
+  const { t } = useTranslation();
+
+  const items = [
+    { title: t.sidebar.dashboard, key: "dashboard", url: APP_ROUTES.ADMIN.DASHBOARD, icon: LayoutDashboard },
+    { title: t.sidebar.chat, key: "chat", url: APP_ROUTES.ADMIN.CHAT, icon: MessageSquare },
+    { title: t.sidebar.resend, key: "resend", url: APP_ROUTES.ADMIN.RESEND.EMAILS, icon: Mail },
+    { title: t.sidebar.users, key: "users", url: APP_ROUTES.ADMIN.USERS, icon: User },
+    { title: t.sidebar.roles, key: "roles", url: APP_ROUTES.ADMIN.ROLES, icon: Shield },
+    { title: t.sidebar.verificationTokens, key: "tokens", url: APP_ROUTES.ADMIN.VERIFICATION_TOKENS, icon: Shield },
+    { title: t.sidebar.userActivity, key: "activity", url: APP_ROUTES.ADMIN.ACTIVITY, icon: LayoutDashboard },
+  ];
+
+  const portfolioItems = [
+    { title: t.sidebar.about, url: APP_ROUTES.ADMIN.ABOUT, icon: FileText },
+    { title: t.sidebar.experiences, url: APP_ROUTES.ADMIN.EXPERIENCES, icon: Briefcase },
+    { title: t.sidebar.skills, url: APP_ROUTES.ADMIN.SKILLS, icon: Zap },
+    { title: t.sidebar.portfolio, url: APP_ROUTES.ADMIN.PORTFOLIOS, icon: FolderOpen },
+  ];
 
   return (
     <Sidebar variant="sidebar" collapsible="icon">
@@ -130,15 +88,15 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Menu</SidebarGroupLabel>
+          <SidebarGroupLabel>{t.sidebar.menu}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
+                <SidebarMenuItem key={item.key}>
                   <SidebarMenuButton
                     asChild
                     isActive={
-                      item.title === "Resend" 
+                      item.key === "resend"
                         ? pathname.startsWith("/admin/resend")
                         : pathname === item.url
                     }
@@ -155,11 +113,11 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup>
-          <SidebarGroupLabel>Portfolio Content</SidebarGroupLabel>
+          <SidebarGroupLabel>{t.sidebar.portfolioContent}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {portfolioItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
+                <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton
                     asChild
                     isActive={pathname.startsWith(item.url)}
@@ -176,16 +134,15 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup>
-
-          <SidebarGroupLabel>Database Management</SidebarGroupLabel>
+          <SidebarGroupLabel>{t.sidebar.databaseManagement}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               <Collapsible asChild className="group/collapsible" defaultOpen={pathname.startsWith("/admin/backup")}>
                 <SidebarMenuItem>
                   <CollapsibleTrigger asChild>
-                    <SidebarMenuButton tooltip="Back Up data">
+                    <SidebarMenuButton tooltip={t.sidebar.backupData}>
                       <Database className="h-4 w-4" />
-                      <span>Back Up data</span>
+                      <span>{t.sidebar.backupData}</span>
                       <ChevronDown className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
@@ -194,14 +151,14 @@ export function AppSidebar() {
                       <SidebarMenuSubItem>
                         <SidebarMenuSubButton asChild isActive={pathname === APP_ROUTES.ADMIN.BACKUP.INDEX}>
                           <Link href={APP_ROUTES.ADMIN.BACKUP.INDEX}>
-                            <span>List Back Up Data</span>
+                            <span>{t.sidebar.backupList}</span>
                           </Link>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                       <SidebarMenuSubItem>
                         <SidebarMenuSubButton asChild isActive={pathname === APP_ROUTES.ADMIN.BACKUP.CREATE}>
                           <Link href={APP_ROUTES.ADMIN.BACKUP.CREATE}>
-                            <span>Add New DB Configuration</span>
+                            <span>{t.sidebar.backupCreate}</span>
                           </Link>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
@@ -290,7 +247,7 @@ export function AppSidebar() {
               }
             >
               <LogOut className="mr-2 h-4 w-4" />
-              <span>Log out</span>
+              <span>{t.sidebar.logout}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

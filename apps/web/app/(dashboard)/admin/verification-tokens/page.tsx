@@ -15,6 +15,7 @@ import {
 import { MoreHorizontal, Trash } from "lucide-react";
 import { API_ROUTES } from "@/lib/constants";
 import { Badge } from "@workspace/ui/components/badge";
+import { useTranslation } from "@/components/language-provider";
 
 type VerificationToken = {
   id: string;
@@ -25,6 +26,7 @@ type VerificationToken = {
 };
 
 export default function VerificationTokensPage() {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const limit = 10;
   const queryClient = useQueryClient();
@@ -125,9 +127,9 @@ export default function VerificationTokensPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Daftar Kode Verifikasi</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t.verificationTokens.title}</h1>
           <p className="text-muted-foreground">
-            Manage verification tokens used for authentication and password resets.
+            {t.verificationTokens.subtitle}
           </p>
         </div>
       </div>

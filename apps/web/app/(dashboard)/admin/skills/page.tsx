@@ -23,6 +23,7 @@ import {
 import { Input } from "@workspace/ui/components/input"
 import { Badge } from "@workspace/ui/components/badge"
 import { DataTable } from "@/components/data-table"
+import { useTranslation } from "@/components/language-provider"
 
 type Skill = {
   id: string
@@ -32,6 +33,7 @@ type Skill = {
 }
 
 export default function SkillsPage() {
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [isAddOpen, setIsAddOpen] = useState(false)
   const [newName, setNewName] = useState("")
@@ -151,10 +153,10 @@ export default function SkillsPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
             <Zap className="h-7 w-7 text-primary" />
-            Skills
+            {t.skills.title}
           </h1>
           <p className="text-muted-foreground">
-            Kelola daftar skill yang bisa dipilih di setiap experience.{" "}
+            {t.skills.subtitle}{" "}
             <Badge variant="secondary" className="text-xs ml-1">
               {data?.length ?? 0} skill
             </Badge>

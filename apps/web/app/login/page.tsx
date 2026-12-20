@@ -8,8 +8,10 @@ import { Input } from "@workspace/ui/components/input";
 import { PasswordInput } from "@workspace/ui/components/password-input";
 import { Label } from "@workspace/ui/components/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@workspace/ui/components/card";
+import { useTranslation } from "@/components/language-provider";
 
 function LoginForm() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -31,13 +33,13 @@ function LoginForm() {
       });
 
       if (result?.error) {
-        setError("Invalid email or password");
+        setError(t.login.invalidCredentials);
       } else {
         router.push(callbackUrl);
         router.refresh();
       }
     } catch {
-      setError("An unexpected error occurred");
+      setError(t.login.unexpectedError);
     } finally {
       setIsLoading(false);
     }
@@ -46,9 +48,9 @@ function LoginForm() {
   return (
     <Card className="w-full max-w-md">
       <CardHeader className="space-y-1 text-center">
-        <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
+        <CardTitle className="text-2xl font-bold">{t.login.title}</CardTitle>
         <CardDescription>
-          Enter your credentials to access the dashboard
+          {t.login.subtitle}
         </CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit}>
@@ -59,7 +61,7 @@ function LoginForm() {
             </div>
           )}
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">{t.login.email}</Label>
             <Input
               id="email"
               type="email"
@@ -71,7 +73,7 @@ function LoginForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">{t.login.password}</Label>
             <PasswordInput
               id="password"
               required
@@ -83,7 +85,7 @@ function LoginForm() {
         </CardContent>
         <CardFooter className="flex flex-col gap-3">
           <Button className="w-full" type="submit" disabled={isLoading}>
-            {isLoading ? "Logging in..." : "Login"}
+            {isLoading ? t.login.signingIn : t.login.signIn}
           </Button>
         </CardFooter>
       </form>

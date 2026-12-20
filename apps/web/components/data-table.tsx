@@ -17,6 +17,7 @@ import {
 } from "@workspace/ui/components/table";
 import { Button } from "@workspace/ui/components/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "@/components/language-provider";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -40,6 +41,7 @@ export function DataTable<TData, TValue>({
   isLoading,
   onRowClick,
 }: DataTableProps<TData, TValue>) {
+  const { t } = useTranslation();
   const table = useReactTable({
     data,
     columns,
@@ -79,7 +81,7 @@ export function DataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  Loading...
+                  {t.common.loading}
                 </TableCell>
               </TableRow>
             ) : data.length ? (
@@ -108,7 +110,7 @@ export function DataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t.common.noResults}
                 </TableCell>
               </TableRow>
             )}
@@ -117,7 +119,7 @@ export function DataTable<TData, TValue>({
       </div>
       <div className="flex items-center justify-between px-2">
         <div className="text-sm text-muted-foreground">
-          Showing {data.length} of {totalCount} results
+          {t.common.showing} {data.length} {t.common.of} {totalCount} {t.common.results}
         </div>
         <div className="flex items-center space-x-2">
           <Button
@@ -127,10 +129,10 @@ export function DataTable<TData, TValue>({
             disabled={pageIndex <= 1 || isLoading}
           >
             <ChevronLeft className="h-4 w-4" />
-            Previous
+            {t.common.previous}
           </Button>
           <div className="text-sm font-medium">
-            Page {pageIndex} of {totalPages || 1}
+            {t.common.page} {pageIndex} {t.common.of} {totalPages || 1}
           </div>
           <Button
             variant="outline"
@@ -138,7 +140,7 @@ export function DataTable<TData, TValue>({
             onClick={() => onPageChange(pageIndex + 1)}
             disabled={pageIndex >= totalPages || isLoading}
           >
-            Next
+            {t.common.next}
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>

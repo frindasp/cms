@@ -10,6 +10,7 @@ import { toast } from "sonner";
 
 import { Button } from "@workspace/ui/components/button";
 import { DataTable } from "@/components/data-table";
+import { useTranslation } from "@/components/language-provider";
 import { CountdownProgress } from "@/components/countdown-progress";
 import { 
   DropdownMenu, 
@@ -32,6 +33,7 @@ import {
 
 export default function BackupListPage() {
   const router = useRouter();
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
 
   const queryClient = useQueryClient();
@@ -191,12 +193,12 @@ export default function BackupListPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Backup Configurations</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t.backup.title}</h2>
         <div className="flex items-center space-x-2">
           <Button asChild>
             <Link href={APP_ROUTES.ADMIN.BACKUP.CREATE}>
               <Plus className="mr-2 h-4 w-4" />
-              New Config
+              {t.backup.newConfig}
             </Link>
           </Button>
         </div>

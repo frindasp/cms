@@ -24,6 +24,7 @@ import { MoreHorizontal, Pencil, Plus, Trash, ShieldCheck } from "lucide-react";
 import { UserForm } from "@/components/user-form";
 import { Badge } from "@workspace/ui/components/badge";
 import { UserAuthenticatorsDialog } from "@/components/user-authenticators-dialog";
+import { useTranslation } from "@/components/language-provider";
 
 type User = {
   id: string;
@@ -40,6 +41,7 @@ type User = {
 };
 
 export default function UsersPage() {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
@@ -190,21 +192,21 @@ export default function UsersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Users</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t.users.title}</h1>
           <p className="text-muted-foreground">
-            Manage your administrators and their roles.
+            {t.users.subtitle}
           </p>
         </div>
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="mr-2 h-4 w-4" />
-              Add User
+              {t.users.addUser}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add New User</DialogTitle>
+              <DialogTitle>{t.users.addUser}</DialogTitle>
             </DialogHeader>
             <UserForm
               onSubmit={(values) => createMutation.mutateAsync(values)}

@@ -6,6 +6,7 @@ import { ThemeProvider } from "./theme-provider";
 import { useState } from "react";
 
 import { TooltipProvider } from "@workspace/ui/components/tooltip";
+import { LanguageProvider } from "./language-provider";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
@@ -30,7 +31,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
             "neo-brutalism-system",
           ]}
         >
-          <TooltipProvider>{children}</TooltipProvider>
+          <LanguageProvider>
+            <TooltipProvider>{children}</TooltipProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </SessionProvider>

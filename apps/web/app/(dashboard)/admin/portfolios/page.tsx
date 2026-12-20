@@ -26,6 +26,7 @@ import {
   Pencil,
 } from "lucide-react"
 import { Separator } from "@workspace/ui/components/separator"
+import { useTranslation } from "@/components/language-provider"
 
 interface Tag { id: string; name: string }
 interface PortfolioImage { id: string; url: string; isLogo: boolean }
@@ -51,6 +52,7 @@ async function fetchPortfolios(): Promise<Portfolio[]> {
 }
 
 export default function PortfoliosAdminPage() {
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
 
   const { data: portfolios = [], isLoading } = useQuery<Portfolio[]>({
@@ -78,17 +80,17 @@ export default function PortfoliosAdminPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
             <FolderOpen className="h-7 w-7 text-primary" />
-            Portfolio
+            {t.portfolios.title}
           </h1>
           <p className="text-muted-foreground mt-1">
-            Semua item portfolio yang ditampilkan di halaman portfolio. {" "}
+            {t.portfolios.subtitle} {" "}
             <Badge variant="secondary" className="text-xs">{portfolios.length} item</Badge>
           </p>
         </div>
         <Button asChild>
           <Link href="/admin/portfolios/new">
             <Plus className="w-4 h-4 mr-1" />
-            Tambah Portfolio
+            {t.portfolios.add}
           </Link>
         </Button>
       </div>
@@ -98,7 +100,7 @@ export default function PortfoliosAdminPage() {
       {portfolios.length === 0 ? (
         <div className="text-center py-16 text-muted-foreground">
           <FolderOpen className="w-10 h-10 mx-auto mb-3 opacity-40" />
-          <p className="text-sm">Belum ada portfolio item.</p>
+          <p className="text-sm">{t.portfolios.empty}</p>
           <p className="text-xs mt-1">
             Klik tombol <strong>Tambah Portfolio</strong> untuk membuat item baru.
           </p>

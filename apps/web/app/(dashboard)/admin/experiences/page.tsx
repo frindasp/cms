@@ -30,6 +30,7 @@ import {
 } from "lucide-react"
 import { Separator } from "@workspace/ui/components/separator"
 import { computePeriodLabel } from "@/lib/period-label"
+import { useTranslation } from "@/components/language-provider"
 
 interface Skill {
   id: string
@@ -64,6 +65,7 @@ async function fetchExperiences(): Promise<Experience[]> {
 }
 
 export default function ExperiencesAdminPage() {
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
 
   const { data: experiences = [], isLoading } = useQuery<Experience[]>({
@@ -103,15 +105,15 @@ export default function ExperiencesAdminPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Experiences</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t.experiences.title}</h1>
           <p className="text-muted-foreground mt-1">
-            Manage work experience entries shown on the portfolio.
+            {t.experiences.subtitle}
           </p>
         </div>
         <Button asChild className="gap-2">
           <Link href="/admin/experiences/new">
             <Plus className="w-4 h-4" />
-            Add Experience
+            {t.experiences.add}
           </Link>
         </Button>
       </div>
@@ -121,7 +123,7 @@ export default function ExperiencesAdminPage() {
       {experiences.length === 0 ? (
         <div className="text-center py-16 text-muted-foreground">
           <Briefcase className="w-10 h-10 mx-auto mb-3 opacity-40" />
-          <p>No experiences yet. Add your first one!</p>
+          <p>{t.experiences.empty}</p>
         </div>
       ) : (
         <div className="space-y-3">

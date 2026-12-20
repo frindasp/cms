@@ -1,5 +1,6 @@
 import { AppSidebar } from "@/components/app-sidebar";
 import { DashboardShell } from "@/components/dashboard-shell";
+import { LanguageToggle } from "@/components/language-toggle";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@workspace/ui/components/sidebar";
 import { Separator } from "@workspace/ui/components/separator";
 import { auth } from "@/auth";
@@ -21,12 +22,15 @@ export default async function DashboardLayout({
     <SidebarProvider className="h-dvh max-h-dvh overflow-hidden">
       <AppSidebar />
       <SidebarInset className="h-dvh max-h-dvh flex flex-col overflow-hidden">
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <Separator orientation="vertical" className="mr-2 h-4" />
-          <div className="flex items-center gap-2 font-medium">
-            Admin Panel
+        <header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4">
+          <div className="flex items-center gap-2">
+            <SidebarTrigger className="-ml-1" />
+            <Separator orientation="vertical" className="mr-2 h-4" />
+            <div className="flex items-center gap-2 font-medium">
+              Admin Panel
+            </div>
           </div>
+          <LanguageToggle />
         </header>
         <main className="flex-1 min-h-0 overflow-hidden p-2 sm:p-4 md:p-6 flex flex-col">
           <DashboardShell>{children}</DashboardShell>

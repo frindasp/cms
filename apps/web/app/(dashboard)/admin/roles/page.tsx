@@ -23,6 +23,7 @@ import {
 import { Input } from "@workspace/ui/components/input";
 
 import { DataTable } from "@/components/data-table";
+import { useTranslation } from "@/components/language-provider";
 
 type Role = {
   id: string;
@@ -30,6 +31,7 @@ type Role = {
 };
 
 export default function RolesPage() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [newName, setNewName] = useState("");
@@ -154,10 +156,10 @@ export default function RolesPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
             <Shield className="h-7 w-7" />
-            Roles
+            {t.roles.title}
           </h1>
           <p className="text-muted-foreground">
-            Tambah, update, dan hapus role admin dari sini.
+            {t.roles.subtitle}
           </p>
         </div>
 
@@ -165,12 +167,12 @@ export default function RolesPage() {
           <DialogTrigger asChild>
             <Button>
               <Plus className="mr-2 h-4 w-4" />
-              Add Role
+              {t.roles.addRole}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add Role</DialogTitle>
+              <DialogTitle>{t.roles.addRole}</DialogTitle>
             </DialogHeader>
             <form
               className="space-y-4"
