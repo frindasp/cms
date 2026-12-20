@@ -34,8 +34,9 @@ import {
   TooltipTrigger,
 } from "@workspace/ui/components/tooltip";
 import { useTranslation } from "@/components/language-provider";
-import { splitLanguages } from "@/lib/bilingual";
-import { AboutDialog, type AboutItem } from "./about-dialog";
+import { byLanguage } from "@/lib/bilingual";
+import type { AboutItem } from "./about-form";
+import { CvViewer } from "./cv-viewer";
 
 export default function AdminAboutPage() {
   const { lang, t } = useTranslation();
@@ -44,9 +45,6 @@ export default function AdminAboutPage() {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<"updatedAt" | "createdAt">("updatedAt");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
-
-  /** `null` is closed, `{}` adds a new entry. */
-  const [dialog, setDialog] = useState<{ item?: AboutItem } | null>(null);
 
   const { data: items = [], isLoading } = useQuery<AboutItem[]>({
     queryKey: ["about-list", search, sortBy, sortOrder],
@@ -63,11 +61,11 @@ export default function AdminAboutPage() {
   });
 
   const duplicateMutation = useMutation({
-    mutationFn: async ({ email, location, content }: AboutItem) => {
+    mutationFn: async ({ email, location, content, contentIndonesian, cvEnglish, cvIndonesian }: AboutItem) => {
       const res = await fetch("/api/about", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, location, content, isActive: false }),
+        body: JSON.stringify({ email, location, content, contentIndonesian, cvEnglish, cvIndonesian, isActive: false }),
       });
       if (!res.ok) throw new Error("Failed to duplicate");
     },
@@ -136,9 +134,11 @@ export default function AdminAboutPage() {
             {t.about.subtitle}
           </p>
         </div>
-        <Button onClick={() => setDialog({})} className="gap-2">
-          <Plus className="h-4 w-4" />
-          {t.about.addAbout}
+        <Button asChild className="gap-2">
+          <Link href="/admin/about/new">
+            <Plus className="h-4 w-4" />
+            {t.about.addAbout}
+          </Link>
         </Button>
       </div>
 
@@ -162,7 +162,10 @@ export default function AdminAboutPage() {
               <TableHead>Status</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>{t.about.location}</TableHead>
-              <TableHead>{t.about.content}</TableHead>
+              <TableHead>{t.about.contentEn}</TableHead>
+              <TableHead>{t.about.contentId}</TableHead>
+              <TableHead>{t.about.cvEn}</TableHead>
+              <TableHead>{t.about.cvId}</TableHead>
               <TableHead>
                 <Button
                   type="button"
@@ -192,14 +195,14 @@ export default function AdminAboutPage() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-8">
+                <TableCell colSpan={10} className="text-center py-8">
                   <Loader2 className="h-5 w-5 animate-spin mx-auto text-muted-foreground" />
                 </TableCell>
               </TableRow>
             ) : items.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={7}
+                  colSpan={10}
                   className="text-center py-8 text-muted-foreground"
                 >
                   {t.about.empty}
@@ -207,8 +210,9 @@ export default function AdminAboutPage() {
               </TableRow>
             ) : (
               items.map((item) => {
-                const content = splitLanguages(item.content);
-                const text = (content[lang].html || content.en.html).replace(/<[^>]+>/g, " ");
+                const content = byLanguage(item);
+                const enText = content.en.html.replace(/<[^>]+>/g, " ").trim();
+                const idText = content.id.html.replace(/<[^>]+>/g, " ").trim();
                 return (
                   <TableRow
                     key={item.id}
@@ -217,13 +221,10 @@ export default function AdminAboutPage() {
                   >
                     <TableCell onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center gap-1">
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label={t.common.edit}
-                          onClick={() => setDialog({ item })}
-                        >
-                          <Pencil className="h-4 w-4" />
+                        <Button size="icon" variant="ghost" asChild>
+                          <Link href={`/admin/about/${item.id}/edit`} aria-label={t.common.edit}>
+                            <Pencil className="h-4 w-4" />
+                          </Link>
                         </Button>
                         <Button
                           size="icon"
@@ -268,21 +269,55 @@ export default function AdminAboutPage() {
                       </Link>
                     </TableCell>
                     <TableCell>{item.location}</TableCell>
-                    <TableCell className="max-w-[240px]">
-                      <TooltipProvider>
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <div className="truncate text-muted-foreground">
-                              {text}
-                            </div>
-                          </TooltipTrigger>
-                          <TooltipContent className="max-w-xs">
-                            <p className="text-xs">
-                              {text}
-                            </p>
-                          </TooltipContent>
-                        </Tooltip>
-                      </TooltipProvider>
+                    <TableCell className="max-w-[200px]">
+                      {enText ? (
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <div className="truncate text-muted-foreground">
+                                {enText}
+                              </div>
+                            </TooltipTrigger>
+                            <TooltipContent className="max-w-xs">
+                              <p className="text-xs">{enText}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
+                      ) : (
+                        <span className="text-muted-foreground">-</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="max-w-[200px]">
+                      {idText ? (
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <div className="truncate text-muted-foreground">
+                                {idText}
+                              </div>
+                            </TooltipTrigger>
+                            <TooltipContent className="max-w-xs">
+                              <p className="text-xs">{idText}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
+                      ) : (
+                        <span className="text-muted-foreground">-</span>
+                      )}
+                    </TableCell>
+                    <TableCell onClick={(e) => e.stopPropagation()} className="whitespace-nowrap">
+                      {content.en.cv ? (
+                        <CvViewer url={content.en.cv} />
+                      ) : (
+                        <span className="text-muted-foreground">-</span>
+                      )}
+                    </TableCell>
+                    <TableCell onClick={(e) => e.stopPropagation()} className="whitespace-nowrap">
+                      {content.id.cv ? (
+                        <CvViewer url={content.id.cv} />
+                      ) : (
+                        <span className="text-muted-foreground">-</span>
+                      )}
                     </TableCell>
                     <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
                       {date(item.createdAt)}
@@ -297,8 +332,6 @@ export default function AdminAboutPage() {
           </TableBody>
         </Table>
       </div>
-
-      {dialog && <AboutDialog item={dialog.item} onClose={() => setDialog(null)} />}
     </div>
   );
 }
