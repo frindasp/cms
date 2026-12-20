@@ -13,9 +13,11 @@ import { Textarea } from "@workspace/ui/components/textarea";
 import { Label } from "@workspace/ui/components/label";
 import { toast } from "sonner";
 import { API_ROUTES } from "@/lib/constants";
-import { Badge } from "@workspace/ui/components/badge";
+import { Badge } from "@workspace/ui/components/badge"
+import { useTranslation } from "@/components/language-provider";
 
 export default function BackupQueryCreatePage() {
+  const { t } = useTranslation()
   const params = useParams();
   const id = params.id as string;
   const searchParams = useSearchParams();
@@ -187,7 +189,7 @@ export default function BackupQueryCreatePage() {
             disabled={createMutation.isPending || !name || !sql}
           >
             <Save className="mr-2 h-4 w-4" />
-            {createMutation.isPending ? "Saving..." : "Save Script"}
+            {createMutation.isPending ? t.common.saving : t.common.save}
           </Button>
         </div>
       </div>

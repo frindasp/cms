@@ -48,6 +48,7 @@ import { Button } from "@workspace/ui/components/button";
 import { Combobox } from "@workspace/ui/components/combobox";
 import { Badge } from "@workspace/ui/components/badge";
 import { PasswordInput } from "@workspace/ui/components/password-input";
+import { useTranslation } from "@/components/language-provider";
 import { 
   AlertDialog,
   AlertDialogAction,
@@ -90,6 +91,7 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 
 export default function BackupDetailPage() {
+  const { t } = useTranslation();
   const params = useParams();
   const id = params.id as string;
   const router = useRouter();
@@ -409,9 +411,9 @@ export default function BackupDetailPage() {
     });
   };
 
-  if (isLoading) return <div className="p-8">Loading...</div>;
+  if (isLoading) return <div className="p-8">{t.common.loading}</div>;
 
-  if (!config) return <div className="p-8">Configuration not found</div>;
+  if (!config) return <div className="p-8">{t.backup.configNotFound}</div>;
 
   return (
     <div className="space-y-4">

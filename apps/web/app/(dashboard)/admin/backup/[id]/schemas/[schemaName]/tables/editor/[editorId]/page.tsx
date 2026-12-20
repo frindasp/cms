@@ -30,8 +30,10 @@ import { Textarea } from "@workspace/ui/components/textarea"
 import { Label } from "@workspace/ui/components/label"
 import { toast } from "sonner"
 import { Badge } from "@workspace/ui/components/badge"
+import { useTranslation } from "@/components/language-provider"
 
 export default function SchemaBackupQueryEditPage() {
+  const { t } = useTranslation()
   const params = useParams()
   const id = params.id as string
   const schemaName = params.schemaName as string
@@ -179,7 +181,7 @@ export default function SchemaBackupQueryEditPage() {
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={() => updateMutation.mutate()} disabled={updateMutation.isPending}>
             <Save className="mr-2 h-4 w-4" />
-            Save Changes
+            {t.about.saveChanges}
           </Button>
           <Button size="sm" onClick={() => executeMutation.mutate()} disabled={executeMutation.isPending}>
             <Play className="mr-2 h-4 w-4" />

@@ -19,6 +19,7 @@ import {
   Loader2, Save, Plus, Trash2, ArrowLeft, ImageIcon,
 } from "lucide-react"
 import Link from "next/link"
+import { useTranslation } from "@/components/language-provider"
 
 interface ExperienceImage {
   id: string
@@ -65,6 +66,7 @@ const emptyForm: ExperienceFormData = {
 }
 
 export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
+  const { t } = useTranslation()
   const router = useRouter()
   const queryClient = useQueryClient()
   const [form, setForm] = useState<ExperienceFormData>({
@@ -353,10 +355,10 @@ export function ExperienceForm({ initial, mode }: ExperienceFormProps) {
       <div className="flex gap-3">
         <Button type="submit" disabled={saving} className="gap-2">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-          {saving ? "Saving..." : mode === "new" ? "Create Experience" : "Save Changes"}
+          {saving ? t.common.saving : mode === "new" ? t.experiences.add : t.about.saveChanges}
         </Button>
         <Button type="button" variant="outline" asChild>
-          <Link href="/admin/experiences">Cancel</Link>
+          <Link href="/admin/experiences">{t.common.cancel}</Link>
         </Button>
       </div>
     </form>

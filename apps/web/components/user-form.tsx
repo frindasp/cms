@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@workspace/ui/components/alert";
 import { AlertCircle, CheckCircle2, Upload, Loader2, User as UserIcon } from "lucide-react";
 import { useState, useRef } from "react";
+import { useTranslation } from "@/components/language-provider";
 
 const userSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -44,6 +45,7 @@ interface UserFormProps {
 }
 
 export function UserForm({ initialData, onSubmit, isLoading }: UserFormProps) {
+  const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<boolean>(false);
   const [avatarPreview, setAvatarPreview] = useState<string>(
@@ -262,7 +264,7 @@ export function UserForm({ initialData, onSubmit, isLoading }: UserFormProps) {
           )}
         />
         <Button type="submit" className="w-full" disabled={isLoading}>
-          {isLoading ? "Saving..." : initialData ? "Update User" : "Create User"}
+          {isLoading ? t.common.saving : initialData ? t.users.editUser : t.users.addUser}
         </Button>
       </form>
     </Form>

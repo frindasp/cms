@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@workspace/ui/components/alert";
 import { AlertCircle, CheckCircle2, Server, Database as DbIcon, ShieldCheck, Leaf } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "@/components/language-provider";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { CountdownProgress } from "@/components/countdown-progress";
 
@@ -92,6 +93,7 @@ interface BackupFormProps {
 }
 
 export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps) {
+  const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<boolean>(false);
 
@@ -404,7 +406,7 @@ export function BackupForm({ initialData, onSubmit, isLoading }: BackupFormProps
             {isTesting ? "Testing..." : "Test Connection"}
           </Button>
           <Button type="submit" className="flex-1" disabled={isLoading || isTesting}>
-            {isLoading ? "Saving..." : initialData ? "Update Configuration" : "Save Configuration"}
+            {isLoading ? t.common.saving : initialData ? t.backup.editTitle : t.backup.createTitle}
           </Button>
         </div>
       </form>

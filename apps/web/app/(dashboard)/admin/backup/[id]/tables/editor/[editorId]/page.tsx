@@ -27,8 +27,10 @@ import { Textarea } from "@workspace/ui/components/textarea"
 import { Label } from "@workspace/ui/components/label"
 import { toast } from "sonner"
 import { Badge } from "@workspace/ui/components/badge"
+import { useTranslation } from "@/components/language-provider"
 
 export default function BackupQueryEditPage() {
+  const { t } = useTranslation()
   const params = useParams()
   const id = params.id as string
   const editorId = params.editorId as string
@@ -287,7 +289,7 @@ export default function BackupQueryEditPage() {
             }}
           >
             <Trash className="mr-2 h-4 w-4" />
-            Delete
+            {t.common.delete}
           </Button>
           <Button
             variant="outline"
@@ -296,7 +298,7 @@ export default function BackupQueryEditPage() {
             disabled={updateMutation.isPending}
           >
             <Save className="mr-2 h-4 w-4" />
-            {updateMutation.isPending ? "Saving..." : "Save Changes"}
+            {updateMutation.isPending ? t.common.saving : t.about.saveChanges}
           </Button>
           <Button
             size="sm"

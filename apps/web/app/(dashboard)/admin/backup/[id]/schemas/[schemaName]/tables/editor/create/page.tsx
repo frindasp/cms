@@ -15,8 +15,10 @@ import { Label } from "@workspace/ui/components/label";
 import { toast } from "sonner";
 import { API_ROUTES } from "@/lib/constants";
 import { Badge } from "@workspace/ui/components/badge";
+import { useTranslation } from "@/components/language-provider";
 
 export default function SchemaBackupQueryCreatePage() {
+  const { t } = useTranslation();
   const params = useParams();
   const id = params.id as string;
   const schemaName = params.schemaName as string;
@@ -189,7 +191,7 @@ export default function SchemaBackupQueryCreatePage() {
           </Button>
           <Button size="sm" onClick={() => createMutation.mutate()} disabled={createMutation.isPending || !name}>
             <Save className="mr-2 h-4 w-4" />
-            Save Script
+            {t.common.save}
           </Button>
         </div>
       </div>
