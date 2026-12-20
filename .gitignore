@@ -39,3 +39,4 @@ npm-debug.log*
 
 
 next-env.d.ts
+apps/web/next-env.d.ts
